@@ -4,6 +4,29 @@ Catatan kronologis. Entri terbaru di atas.
 
 ---
 
+## 2026-12-03 — Deploy ke GitHub Pages
+
+**Live**: https://mpadri.github.io/haskelip-catalog/
+
+- Repo: `github.com/mPadri/haskelip-catalog` (public). Remote `origin` ditambahkan, `main` di-push.
+- Pages diaktifkan: **Settings → Pages → Source: GitHub Actions**. Workflow `.github/workflows/deploy.yml` jalan tiap push ke `main` (build → upload → deploy).
+- Run pertama gagal di job `deploy` (Pages belum aktif); setelah Pages diaktifkan, run berikutnya sukses.
+- `og:image`/`twitter:image` diubah ke URL absolut (`https://mpadri.github.io/haskelip-catalog/og-image.png`) + `og:url`, karena domain sudah diketahui.
+- Verifikasi live: HTTP 200, judul benar, meta og/twitter absolut terpasang, `og-image.png` terakses.
+
+**Kebersihan repo (dicek sebelum & sesudah push)**
+
+- `.gitignore` menutup `node_modules/`, `dist/`, `.commandcode/` (taste/settings personal), `*.local`, log, file editor.
+- `git ls-tree -r origin/main` = 47 file; tidak ada `node_modules/`, `dist/`, `.commandcode/`.
+
+**Commit**
+
+- `fb20d99` perbaikan audit + og-image + kartu.
+- `2818925` pemicu ulang deploy.
+- `51b9d0f` og:image absolut + og:url.
+
+---
+
 ## 2026-12-03 — Perbaikan audit UI
 
 **Status: 11 dari 12 temuan diperbaiki** (menyusul #7). Sisa #12 hanya catatan preventif. Detail + bukti di [07-audit-ui.md](./07-audit-ui.md#pembaruan-2026-12-03--perbaikan).

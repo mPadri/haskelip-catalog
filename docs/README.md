@@ -12,6 +12,7 @@ Katalog game statis untuk channel **HasKelip**, di-deploy ke GitHub Pages.
 | [04-deploy.md](./04-deploy.md) | Deploy ke GitHub Pages dan rencana integrasi CMS |
 | [05-rencana-repo.md](./05-rencana-repo.md) | Rencana setup repo (belum dijalankan) |
 | [06-routing-dan-detail.md](./06-routing-dan-detail.md) | Hash routing dan halaman detail game |
+| [07-audit-ui.md](./07-audit-ui.md) | Hasil audit Web Interface Guidelines (12 temuan, belum diperbaiki) |
 
 ## Status singkat
 
@@ -20,6 +21,7 @@ Katalog game statis untuk channel **HasKelip**, di-deploy ke GitHub Pages.
 - Branding HasKelip: **selesai**
 - Light theme + audit kontras WCAG: **selesai**
 - Halaman detail + hash routing: **selesai**
+- Audit UI (Web Interface Guidelines): **selesai**, 12 temuan belum diperbaiki
 - Git lokal (branch `main`): **selesai**, 2 commit
 - Remote GitHub / Pages: **belum** (lihat `05-rencana-repo.md`)
 - CMS: **belum** (struktur konten sudah disiapkan)

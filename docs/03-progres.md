@@ -4,6 +4,28 @@ Catatan kronologis. Entri terbaru di atas.
 
 ---
 
+## 2026-12-03 — Audit UI (Web Interface Guidelines)
+
+**Status: sesi berhenti di sini. 12 temuan dicatat, belum ada yang diperbaiki.**
+
+- Acuan: skill `web-design-guidelines` (vercel-labs, commit `434b7f9`), guidelines dibaca dari file bundled di folder supporting-files.
+- Cakupan: semua `src/**/*.tsx`, `src/**/*.ts`, `src/index.css`, `index.html`.
+- Detail lengkap + prioritas: **[07-audit-ui.md](./07-audit-ui.md)**.
+
+Temuan paling berdampak:
+
+1. **Overflow horizontal** pada `ChannelHero.tsx:19` dan `GameDetailPage.tsx:90` — H1 tanpa `break-words`. Dibuktikan di browser: mengganti judul dengan string tanpa spasi membuat `scrollWidth > innerWidth`.
+2. **Filter tidak di URL** (`GameCatalogPage.tsx:6-7`) — hasil filter tidak bisa di-share/bookmark.
+3. **Grup filter tanpa label** (`GameCatalogPage.tsx:49,68`) — dua tombol "Semua" tanpa pembeda di accessibility tree.
+4. `aria-label` pada link kartu menimpa judul heading (`GameCard.tsx:10`) — heading terbaca "Lihat detail Celeste", bukan "Celeste".
+5. Font `Inter` dideklarasikan tapi tidak pernah dimuat — `document.fonts.size === 0`; hanya tampil benar kalau OS punya Inter.
+
+Yang sudah lolos: skip link, semantik tombol/anchor, `aria-pressed`, `aria-hidden` pada ikon dekoratif, `:focus-visible` global, `prefers-reduced-motion`, `scroll-padding-top`, `text-balance`/`text-pretty`, `line-clamp` + `min-w-0`, tidak ada `transition: all`, tidak ada gambar tanpa dimensi, kontras ≥ 4.5:1, tap target 34–40px.
+
+**Saat lanjut lagi, urutan yang disarankan**: #1 (overflow) → #2 (URL state) → #3 (label grup) → #4 → sisanya.
+
+---
+
 ## 2026-12-03 — Git setup + halaman detail
 
 ### Git

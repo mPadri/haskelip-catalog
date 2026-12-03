@@ -13,7 +13,10 @@ export function SiteHeader() {
         >
           <GamepadIcon className="size-7 shrink-0 text-brand-strong" />
           <span className="flex min-w-0 flex-col leading-tight">
-            <span className="truncate text-base font-extrabold tracking-tight text-ink">
+            <span
+              translate="no"
+              className="truncate text-base font-extrabold tracking-tight text-ink"
+            >
               {channel.name}
             </span>
             <span className="truncate text-xs text-ink-muted">Katalog Game</span>

@@ -4,6 +4,42 @@ Catatan kronologis. Entri terbaru di atas.
 
 ---
 
+## 2026-12-03 — Perbaikan audit UI
+
+**Status: 11 dari 12 temuan diperbaiki** (menyusul #7). Sisa #12 hanya catatan preventif. Detail + bukti di [07-audit-ui.md](./07-audit-ui.md#pembaruan-2026-12-03--perbaikan).
+
+Ringkas:
+
+1. **#1 overflow** — `break-words` di H1 hero & detail. Diuji judul tanpa spasi di 375px: `scrollWidth == innerWidth`.
+2. **#2 filter ke URL** — `useHashRoute` sekarang mem-parsing `path` + query string; `setHashParams` menulis filter ke hash. Format `#/?genre=Platformer&platform=PC`, bertahan saat reload dan shareable.
+3. **#3 label grup** — `role="group"` + `aria-labelledby` untuk grup Genre dan Platform.
+4. **#4 heading kartu** — `aria-label` dibuang; heading kembali jadi nama game (mis. "Celeste").
+5. **#5 `touch-action`** — `button, a { touch-action: manipulation }` di `@layer base`.
+6. **#6 font** — `'Inter'` dihapus dari `--font-sans`, pakai system stack (jujur, tanpa unduh font).
+7. **#7 og:image** — kartu 1200×630 dirender dari `scripts/social-card.html` → `public/og-image.png` (via `agent-browser`), plus meta `og:image`/`twitter:image` + width/height/alt.
+8. **#8 brand** — `translate="no"` di hero, header, footer.
+8. **#9 slug** — `gamePath` pakai `encodeURIComponent`.
+9. **#10 fokus** — `App` memindahkan fokus ke `<main>` saat route berubah (lewati render pertama).
+10. **#11 pengumuman ganda** — `role="status"` dihapus dari `EmptyState`.
+
+**Tambahan (permintaan lanjutan)**: tombol **Unduh** dihapus dari `GameCard` — kartu kini hanya menampilkan "Detail" (seluruh kartu tetap bisa diklik). Tombol Unduh tetap ada di halaman detail. Diverifikasi: 4 kartu tanpa "Unduh", halaman detail masih punya 1 tombol Unduh.
+
+**Belum**: #12 (catatan preventif `overscroll-behavior`, tidak ada kode berubah). Catatan #7: `og:image` masih path relatif — ganti ke URL absolut setelah domain diketahui.
+
+**Verifikasi**
+
+- `npm run typecheck`, `npm run lint` → 0 error, 17 file.
+- `npm run build` → lolos, JS 247.97 kB (gzip 76.23 kB), CSS 25.66 kB (gzip 5.58 kB), `dist/og-image.png` ikut tersalin.
+- Browser (`agent-browser`, Chrome 158): filter → hash, reload tetap terfilter, fokus pindah ke `main` saat klik kartu & `back()`, heading kartu bersih, `touch-action: manipulation` aktif, font stack `system-ui`.
+
+**Berikutnya**
+
+1. Remote GitHub + aktifkan Pages.
+2. Setelah domain diketahui: ubah `og:image` jadi URL absolut.
+3. Ganti konten contoh dengan game asli channel.
+
+---
+
 ## 2026-12-03 — Audit UI (Web Interface Guidelines)
 
 **Status: sesi berhenti di sini. 12 temuan dicatat, belum ada yang diperbaiki.**

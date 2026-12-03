@@ -17,7 +17,7 @@
   --color-ink-muted: #55636f;
 
   --font-sans:
-    'Inter', system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 
   --radius-card: 1.25rem;
 }
@@ -56,5 +56,10 @@
 
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-brand-strong;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
   }
 }

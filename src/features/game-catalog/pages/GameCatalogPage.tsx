@@ -1,12 +1,14 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { FilterChip } from '@/features/game-catalog/components/FilterChip'
 import { GameCard } from '@/features/game-catalog/components/GameCard'
 import { games, genres, platforms } from '@/features/game-catalog/lib/games'
+import { setHashParams, useHashRoute } from '@/features/router/lib/hash-route'
 import { EmptyState } from '@/shared/components/EmptyState'
 
 export function GameCatalogPage() {
-  const [genre, setGenre] = useState<string | null>(null)
-  const [platform, setPlatform] = useState<string | null>(null)
+  const { params } = useHashRoute()
+  const genre = params.get('genre')
+  const platform = params.get('platform')
 
   const visibleGames = useMemo(
     () =>
@@ -45,40 +47,54 @@ export function GameCatalogPage() {
         </div>
 
         <div className="flex flex-col gap-4 rounded-card border border-line bg-surface-hollow p-4 sm:p-5">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
+          <div
+            role="group"
+            aria-labelledby="genre-filter-label"
+            className="flex flex-wrap items-center gap-2"
+          >
+            <span
+              id="genre-filter-label"
+              className="text-xs font-semibold uppercase tracking-wide text-ink-muted"
+            >
               Genre
             </span>
             <FilterChip
               label="Semua"
               isActive={genre === null}
-              onSelect={() => setGenre(null)}
+              onSelect={() => setHashParams({ genre: null })}
             />
             {genres.map((item) => (
               <FilterChip
                 key={item}
                 label={item}
                 isActive={genre === item}
-                onSelect={() => setGenre(item)}
+                onSelect={() => setHashParams({ genre: item })}
               />
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
+          <div
+            role="group"
+            aria-labelledby="platform-filter-label"
+            className="flex flex-wrap items-center gap-2"
+          >
+            <span
+              id="platform-filter-label"
+              className="text-xs font-semibold uppercase tracking-wide text-ink-muted"
+            >
               Platform
             </span>
             <FilterChip
               label="Semua"
               isActive={platform === null}
-              onSelect={() => setPlatform(null)}
+              onSelect={() => setHashParams({ platform: null })}
             />
             {platforms.map((item) => (
               <FilterChip
                 key={item}
                 label={item}
                 isActive={platform === item}
-                onSelect={() => setPlatform(item)}
+                onSelect={() => setHashParams({ platform: item })}
               />
             ))}
           </div>

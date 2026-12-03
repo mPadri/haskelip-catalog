@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { GameCatalogPage } from '@/features/game-catalog/pages/GameCatalogPage'
 import { GameDetailPage } from '@/features/game-catalog/pages/GameDetailPage'
 import { useHashRoute } from '@/features/router/lib/hash-route'
@@ -16,16 +16,22 @@ function skipToMain() {
 }
 
 function App() {
-  const path = useHashRoute()
+  const { path } = useHashRoute()
   const slug = path.startsWith(DETAIL_PREFIX)
     ? decodeURIComponent(path.slice(DETAIL_PREFIX.length))
     : null
+  const isFirstRender = useRef(true)
 
   useEffect(() => {
     window.scrollTo(0, 0)
     if (slug === null) {
       document.title = 'HasKelip — Katalog Game'
     }
+    if (isFirstRender.current) {
+      isFirstRender.current = false
+      return
+    }
+    document.getElementById('main')?.focus()
   }, [path, slug])
 
   return (

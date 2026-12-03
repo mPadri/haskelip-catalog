@@ -16,11 +16,13 @@ export function ChannelHero() {
         <div className="flex flex-col gap-4">
           <h1
             id="hero-heading"
-            className="text-balance text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-6xl"
+            className="text-balance break-words text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-6xl"
           >
             Katalog game
             <br className="hidden sm:block" />{' '}
-            <span className="text-brand-strong">{channel.name}</span>
+            <span translate="no" className="text-brand-strong">
+              {channel.name}
+            </span>
           </h1>
           <p className="max-w-2xl text-pretty text-base leading-relaxed text-ink-muted sm:text-lg">
             Momen ngakak, first impression game terbaru, dan gameplay live yang pernah

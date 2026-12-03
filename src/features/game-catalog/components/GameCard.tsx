@@ -9,7 +9,6 @@ export function GameCard({ game }: { game: Game }) {
           <a
             className="line-clamp-2 outline-none after:absolute after:inset-0 after:rounded-card after:content-['']"
             href={gamePath(game.slug)}
-            aria-label={`Lihat detail ${game.title}`}
           >
             {game.title}
           </a>
@@ -36,30 +35,10 @@ export function GameCard({ game }: { game: Game }) {
         </li>
       </ul>
 
-      <div className="mt-auto flex items-center gap-2">
-        <a
-          className="relative z-10 inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-on-brand transition-colors duration-150 hover:bg-brand-strong hover:text-white"
-          href={game.downloadUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Unduh ${game.title} (membuka tab baru)`}
-        >
-          Unduh
-          <svg
-            aria-hidden="true"
-            className="size-4"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            viewBox="0 0 24 24"
-          >
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-            <path d="M15 3h6v6M10 14 21 3" />
-          </svg>
-        </a>
+      <div className="mt-auto flex items-center justify-end">
         <span
           aria-hidden="true"
-          className="ml-auto inline-flex items-center gap-1 text-sm font-medium text-ink-muted transition-colors duration-150 group-hover:text-brand-strong"
+          className="inline-flex items-center gap-1 text-sm font-medium text-ink-muted transition-colors duration-150 group-hover:text-brand-strong"
         >
           Detail
           <svg

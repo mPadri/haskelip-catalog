@@ -87,7 +87,7 @@ export function GameDetailPage({ slug }: { slug: string }) {
                 {game.genre}
               </span>
             </div>
-            <h1 className="text-balance text-3xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl">
+            <h1 className="text-balance break-words text-3xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl">
               {game.title}
             </h1>
             <p className="text-ink-muted">

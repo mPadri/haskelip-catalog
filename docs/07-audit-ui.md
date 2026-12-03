@@ -4,7 +4,9 @@ Dijalankan: 2026-12-03
 Acuan: [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) commit `434b7f9` (via skill `web-design-guidelines`)
 Cakupan: seluruh `src/**/*.tsx`, `src/**/*.ts`, `src/index.css`, `index.html`
 
-**Status: 12 temuan, 0 diperbaiki.** Item sudah diverifikasi ulang di browser (Chrome 158) dengan `agent-browser`, bukan hanya dari membaca kode.
+**Status: 12 temuan, 11 diperbaiki.** Sisa #12 hanya catatan preventif (tidak ada aksi). Item sudah diverifikasi ulang di browser (Chrome 158) dengan `agent-browser`, bukan hanya dari membaca kode.
+
+Lihat bagian [Pembaruan 2026-12-03 — perbaikan](#pembaruan-2026-12-03--perbaikan) di bawah untuk detail.
 
 ---
 
@@ -198,6 +200,34 @@ src/features/game-catalog/pages/GameDetailPage.tsx:169
 ```
 
 `aside` memakai `lg:sticky lg:top-24`. Belum ada masalah karena tidak ada konten ber-scroll di dalamnya. Catat saja: kalau nanti panel ini diberi daftar panjang atau drawer, tambahkan `overscroll-behavior: contain`.
+
+---
+
+## Pembaruan 2026-12-03 — perbaikan
+
+| # | Temuan | Perbaikan | Bukti |
+| --- | --- | --- | --- |
+| 1 | Overflow judul | `break-words` di H1 `ChannelHero` & `GameDetailPage` | Judul tanpa spasi di 375px → `scrollWidth == innerWidth` |
+| 2 | Filter tak di URL | `useHashRoute` kini mem-parsing `path` + query; filter ditulis lewat `setHashParams` | Klik → `#/?genre=Platformer&platform=PC`; reload tetap terfilter |
+| 3 | Grup filter tanpa label | `role="group"` + `aria-labelledby` ke id label | `aria-labelledby` terpasang di kedua grup |
+| 4 | `aria-label` menimpa judul | `aria-label` dihapus dari link kartu | Heading `Celeste` (bukan "Lihat detail Celeste") |
+| 5 | `touch-action` | `button, a { touch-action: manipulation }` di `@layer base` | `getComputedStyle(button).touchAction == "manipulation"` |
+| 6 | Font `Inter` tak dimuat | `'Inter'` dihapus dari `--font-sans` (pakai system stack) | `fontFamily` = `system-ui, ...` |
+| 7 | `og:image` belum ada | Kartu 1200×630 dirender dari `scripts/social-card.html` → `public/og-image.png`; meta `og:image`/`twitter:image` + width/height/alt | `dist/og-image.png` ada, meta masuk `dist/index.html` |
+| 8 | Brand tanpa `translate="no"` | Ditambah di hero, header, footer | — |
+| 9 | Slug tak di-encode | `gamePath` → `encodeURIComponent(slug)`; decode tetap di `App` | `#/game/foo%20bar` → tampil "foo bar" |
+| 10 | Fokus tak pindah | `App` memfokus `<main>` saat `path`/`slug` berubah (lewati render pertama) | Klik kartu & `back()` → `activeElement.id == "main"` |
+| 11 | Pengumuman ganda | `role="status"` dihapus dari `EmptyState`; andalkan `aria-live` hitungan | — |
+
+Catatan #4: sempat dicoba `<span class="sr-only">Lihat detail </span>` di dalam anchor, tapi nama heading jadi "Lihat detail Celeste" — bertentangan dengan tujuan. Solusi akhir: cukup hapus `aria-label`, judul heading tetap bersih.
+
+Sisa yang **belum** dikerjakan:
+
+- **#12 `overscroll-behavior`** — hanya catatan preventif; panel sticky belum punya konten ber-scroll, jadi tidak ada perubahan kode.
+
+Catatan #7: `og:image` masih memakai path relatif (`og-image.png`) karena domain akhir belum ditentukan. Setelah domain/deploy diketahui, ganti jadi URL absolut (mis. `https://domain/og-image.png`) — banyak crawler (Facebook) lebih andal dengan URL absolut.
+
+Verifikasi: `npm run typecheck`, `npm run lint` (0 error), `npm run build` (JS 247.97 kB / gzip 76.23 kB, CSS 25.66 kB, + `og-image.png` ~92 KB).
 
 ---
 

@@ -14,7 +14,7 @@ export function SiteFooter() {
           <div className="flex items-start gap-3">
             <GamepadIcon className="mt-0.5 size-8 shrink-0 text-brand-strong" />
             <div className="flex flex-col gap-1">
-              <p className="text-base font-extrabold tracking-tight text-ink">
+              <p translate="no" className="text-base font-extrabold tracking-tight text-ink">
                 {channel.name}
               </p>
               <p className="max-w-md text-sm leading-relaxed text-ink-muted">

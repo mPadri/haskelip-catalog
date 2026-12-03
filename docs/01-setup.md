@@ -1,0 +1,72 @@
+# Setup Lokal
+
+## Prasyarat
+
+- Node.js 20.19+ atau 22.12+ (terpasang: v24.14.1)
+- npm 10+ (terpasang: 11.11.0)
+- Git (terpasang: 2.53.0)
+
+Tidak ada tool global yang perlu di-install. Semua dependency ada di `package.json`.
+
+## Catatan Windows / PowerShell
+
+Script npm memakai `.ps1`, dan di mesin ini execution policy memblokirnya. Pilih salah satu:
+
+```powershell
+# Opsi 1: izinkan script lokal satu kali
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+
+# Opsi 2: pakai .cmd secara eksplisit
+npm.cmd run dev
+```
+
+Skill Command Code juga bisa dipanggil lewat `cmdc` (bukan `cmd`, yang bentrok dengan `cmd.exe`).
+
+## Perintah
+
+```bash
+npm install        # pasang dependency
+npm run dev        # dev server (http://localhost:5173)
+npm run build      # typecheck + build produksi ke dist/
+npm run typecheck  # tsc -b saja
+npm run lint       # oxlint
+npm run preview    # sajikan hasil build (http://localhost:4173)
+```
+
+## Verifikasi visual (agent-browser)
+
+`agent-browser` terpasang sebagai **devDependency proyek ini saja** (tidak global), beserta Chrome 158 di `~/.agent-browser/browsers`.
+
+```bash
+npm run build
+npm run preview -- --port 4173          # terminal lain
+npx agent-browser open http://localhost:4173/
+npx agent-browser snapshot -i           # struktur aksesibilitas + ref @eN
+npx agent-browser screenshot --full out.png
+npx agent-browser close
+```
+
+Catatan di PowerShell: bungkus ref dengan kutip (`'@e11'`), jika tidak `@` dibaca sebagai splatting.
+
+## Menambah game
+
+1. Buat file baru di `content/games/<slug>.json`.
+2. Nama file **harus sama** dengan field `slug` (loader akan error jika beda).
+3. Jalankan `npm run dev` — game langsung muncul tanpa mengubah kode.
+
+Field yang wajib ada:
+
+```json
+{
+  "title": "Judul Game",
+  "slug": "judul-game",
+  "description": "Deskripsi singkat.",
+  "genre": "Platformer",
+  "platforms": ["PC", "Switch"],
+  "releaseYear": 2024,
+  "developer": "Nama Studio",
+  "downloadUrl": "https://contoh.com/unduh",
+  "price": "Gratis",
+  "featured": false
+}
+```

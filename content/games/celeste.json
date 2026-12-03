@@ -1,0 +1,12 @@
+{
+  "title": "Celeste",
+  "slug": "celeste",
+  "description": "Platformer presisi tentang mendaki gunung sekaligus menghadapi kecemasan. Kontrol ketat, level buatan tangan, soundtrack luar biasa.",
+  "genre": "Platformer",
+  "platforms": ["PC", "Switch", "PlayStation", "Xbox"],
+  "releaseYear": 2018,
+  "developer": "Maddy Makes Games",
+  "downloadUrl": "https://store.steampowered.com/app/504230/Celeste/",
+  "price": "Berbayar",
+  "featured": true
+}

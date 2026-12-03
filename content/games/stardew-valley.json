@@ -1,0 +1,12 @@
+{
+  "title": "Stardew Valley",
+  "slug": "stardew-valley",
+  "description": "Simulasi pertanian yang santai: kelola ladang, berteman dengan penduduk desa, dan bangun hidup baru di lembah.",
+  "genre": "Simulation",
+  "platforms": ["PC", "Switch", "PlayStation", "Xbox", "Mobile"],
+  "releaseYear": 2016,
+  "developer": "ConcernedApe",
+  "downloadUrl": "https://store.steampowered.com/app/413150/Stardew_Valley/",
+  "price": "Berbayar",
+  "featured": false
+}

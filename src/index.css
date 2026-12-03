@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Brand HasKelip: cyan dari avatar channel */
+  --color-brand: #01a4cd;
+  --color-brand-strong: #017a94;
+  --color-on-brand: #04252e;
+
+  /* Permukaan terang */
+  --color-surface: #f7f9fb;
+  --color-surface-raised: #ffffff;
+  --color-surface-muted: #eef2f6;
+  --color-surface-hollow: #f1f5f8;
+  --color-line: #dbe3ea;
+
+  --color-ink: #0f1b24;
+  --color-ink-muted: #55636f;
+
+  --font-sans:
+    'Inter', system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-surface text-ink font-sans antialiased;
+    background-image:
+      radial-gradient(
+        ellipse 70% 45% at 50% -12%,
+        color-mix(in oklab, var(--color-brand) 12%, transparent),
+        transparent
+      ),
+      radial-gradient(
+        ellipse 50% 35% at 92% -4%,
+        color-mix(in oklab, var(--color-brand) 7%, transparent),
+        transparent
+      );
+    background-repeat: no-repeat;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-strong;
+  }
+}

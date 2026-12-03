@@ -1,0 +1,12 @@
+{
+  "title": "Hollow Knight",
+  "slug": "hollow-knight",
+  "description": "Metroidvania atmosferik di dunia serangga terkutuk. Eksplorasi, pertarungan presisi, dan cerita yang diceritakan lewat lingkungan.",
+  "genre": "Metroidvania",
+  "platforms": ["PC", "Switch", "PlayStation", "Xbox"],
+  "releaseYear": 2017,
+  "developer": "Team Cherry",
+  "downloadUrl": "https://store.steampowered.com/app/367520/Hollow_Knight/",
+  "price": "Berbayar",
+  "featured": true
+}

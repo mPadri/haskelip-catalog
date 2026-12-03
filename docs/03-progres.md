@@ -1,0 +1,172 @@
+# Log Progres
+
+Catatan kronologis. Entri terbaru di atas.
+
+---
+
+## 2026-12-03 — Konversi ke light theme
+
+**Permintaan**: tema jangan gelap, lebih ke light supaya enak dibaca mata.
+
+**Perubahan**
+
+- Token `@theme` ditulis ulang: `--color-surface: #f7f9fb`, `--color-surface-raised: #ffffff`, `--color-surface-muted: #eef2f6`, `--color-surface-hollow: #f1f5f8`, teks `#0f1b24` / `#55636f`, `color-scheme: light`.
+- Token baru `--color-line: #dbe3ea` menggantikan semua `border-white/5` (11 pemakaian).
+- Token baru `--color-on-brand: #04252e` untuk teks di atas tombol cyan. Putih di atas `#01a4cd` hanya **2.6:1** — gagal WCAG AA untuk teks normal.
+- `--color-brand-strong` digelapkan ke `#017a94` dan sekarang dipakai untuk **semua teks aksen** (judul "HasKelip", hover nav, badge Unggulan).
+- `--color-brand-soft` dihapus (tidak layak kontras di latar terang).
+- Hover tombol: `hover:text-white` saat latar jadi `#017a94`.
+- Kartu dapat `shadow-sm` → `hover:shadow-lg` sebagai pengganti elevasi versi gelap.
+- `html` dapat `scroll-padding-top: 5rem` agar anchor tidak tertutup sticky header.
+- Favicon dibuat ulang berlatar putih dengan ikon cyan gelap; `<meta name="theme-color">` jadi `#f7f9fb`.
+
+**Verifikasi kontras (diukur di browser, latar efektif dihitung lewat canvas)**
+
+| Elemen | Rasio | Minimal | Hasil |
+| --- | --- | --- | --- |
+| H1 | 16.55 | 3 (teks besar) | lolos |
+| Deskripsi hero | 5.85 | 4.5 | lolos |
+| Deskripsi kartu | 6.18 | 4.5 | lolos |
+| Chip di kartu | 5.49 | 4.5 | lolos |
+| Tombol Unduh | 5.49 | 4.5 | lolos |
+| Chip filter aktif | 5.49 | 4.5 | lolos |
+| Chip filter idle | 6.18 | 4.5 | lolos |
+| Nav header | 5.85 | 4.5 | lolos |
+| Nama brand di header | 16.55 | 4.5 | lolos |
+| Catatan footer | 5.85 | 4.5 | lolos |
+
+Tidak ada yang gagal. Pengukuran awal sempat melaporkan nav header 2.47:1 — itu keliru karena `bg-surface/85` dikompilasi menjadi `oklab(...)` dan parser regex salah membaca; setelah warna diresolusi lewat canvas, hasilnya 5.85:1.
+
+**Verifikasi lain**
+
+- `npm run lint` → 0 error (15 file).
+- `npm run build` → lolos, JS 235.82 kB (gzip 73.27 kB), CSS 21.46 kB (gzip 4.95 kB).
+- Tidak ada sisa `white/` atau `text-surface` di `src`.
+- Viewport 375×812: `scrollWidth == innerWidth` (375), 4 kartu render.
+
+**Screenshot**: `docs/screenshot-katalog.png`, `docs/screenshot-katalog-mobile.png`
+
+---
+
+## 2026-12-03 — Branding HasKelip
+
+**Konteks**: situs ini untuk channel https://www.youtube.com/@haskelip.
+
+**Riset brand** (dari halaman channel, banner, dan avatar resmi)
+
+- Channel: `HasKelip` · `@haskelip` · gaming Indonesia (clip momen, first impression game, gameplay live).
+- Banner: monokrom hitam-putih, silhouette gamepad, wordmark tebal, avatar chibi.
+- Aksen diambil dari piksel avatar: `#01A4CD` (kaus cyan). Ini jadi warna brand utama.
+
+**Perubahan**
+
+- `@theme` dirombak: `--color-brand: #01a4cd`, varian `strong`/`soft`, latar near-black kebiruan, `--radius-card`.
+- Background radial glow cyan di belakang hero (CSS murni, tanpa gambar).
+- `SiteHeader`: sticky + blur, logo gamepad, nama channel, nav YouTube/Instagram/TikTok, tombol **Channel**.
+- `ChannelHero` (baru): badge kategori, judul "Katalog game HasKelip", deskripsi channel, CTA YouTube + Live, tautan handle.
+- `GameCatalogPage`: heading "Daftar Game", filter dipindah ke panel, hitungan hasil, empty state dengan ajakan coba kombinasi lain.
+- `GameCard`: judul `line-clamp-2`, metadata jadi chip `ul`, tombol Unduh cyan penuh.
+- `SiteFooter`: identitas channel + ikon sosial ber-`aria-label`.
+- Ikon baru: `GamepadIcon`, `YouTubeIcon`, `InstagramIcon`, `TikTokIcon` (SVG inline, tanpa dependency).
+- `lib/links.ts`: satu sumber untuk semua tautan channel.
+- Favicon diganti gamepad cyan; `index.html` dapat meta description + Open Graph dasar.
+- 5 file baru, 8 file diubah.
+
+**Verifikasi**
+
+| Uji | Hasil |
+| --- | --- |
+| `npm run lint` | 0 warning, 0 error (15 file) |
+| `npm run build` | lolos, JS 235.62 kB (gzip 73.26 kB), CSS 20.22 kB (gzip 4.75 kB) |
+| Judul H1 | "Katalog game HasKelip" |
+| `--color-brand` aktif | `#01a4cd` |
+| Kartu render | 4 |
+| Overflow horizontal desktop & 375px | tidak ada |
+| Judul kartu terpotong | tidak — `scrollWidth == clientWidth` di keempat kartu (yang tampak terpotong saat probe hanya tertutup sticky header) |
+
+**Screenshot**: `docs/screenshot-katalog.png`, `docs/screenshot-katalog-mobile.png`
+
+**Catatan**: setup repo Git/GitHub hanya **dicatat** di `docs/05-rencana-repo.md`, belum dijalankan.
+
+**Berikutnya**
+
+1. Ganti 4 game contoh dengan konten asli channel.
+2. Sinkronkan filter ke URL query.
+3. Setup repo + GitHub Pages sesuai `05-rencana-repo.md`.
+4. Integrasi CMS.
+
+---
+
+## 2026-12-03 — Scaffold awal
+
+**Selesai**
+
+- Vite 8.4.1 + React 19.3.1 + TypeScript 7.0.2 (template `react-ts`).
+- Tailwind CSS v4.3.5 via `@tailwindcss/vite` (tanpa PostCSS, tanpa `tailwind.config.js`).
+- Alias `@/` di `vite.config.ts` dan `tsconfig.app.json`.
+- `base: './'` untuk kompatibilitas GitHub Pages.
+- Struktur feature-based: `src/app`, `src/features/game-catalog`, `src/features/site-shell`, `src/shared`.
+- Loader konten `import.meta.glob` + validasi slug vs nama file.
+- 4 contoh game di `content/games/`.
+- Halaman katalog: hero, filter genre, filter platform, grid kartu, empty state, hitungan hasil dengan `aria-live`.
+- Aksesibilitas dasar: skip link, label form/filter, `aria-label` pada tombol ikon, `aria-pressed` pada chip, focus-visible global.
+- Hapus aset demo template (`App.css`, `src/assets/*`, `public/icons.svg`).
+
+**Verifikasi**
+
+- `npm run typecheck` → lolos.
+- `npm run build` → lolos, 28 modul, JS 228.56 kB (gzip 71.75 kB), CSS 14.25 kB (gzip 3.80 kB).
+- Utilitas Tailwind kustom (`bg-surface`, `text-ink`, `text-balance`, `text-pretty`) terbukti ada di CSS hasil build.
+- Data keempat game terbukti ikut ter-bundle.
+
+**Berikutnya**
+
+1. Audit UI pakai skill `web-design-guidelines`.
+2. Sinkronkan filter ke URL query (`?genre=...&platform=...`) supaya bisa di-bookmark/di-share.
+3. `git init` + repo GitHub + aktifkan Pages lewat workflow yang sudah disiapkan.
+4. Integrasi CMS (Decap/Sveltia/Pages CMS) memakai `content/games/*.json`.
+
+---
+
+## 2026-12-03 — Verifikasi di browser
+
+`agent-browser` dipasang sebagai devDependency proyek (**bukan global**), dengan Chrome 158.0.8127.107.
+
+**Hasil uji**
+
+| Uji | Hasil |
+| --- | --- |
+| Halaman render (React mount) | 4 kartu game tampil |
+| Accessibility tree | 11 filter chip, 4 heading level 3, 4 link dengan `aria-label` |
+| Filter genre "Platformer" | "1 game ditampilkan" → hanya Celeste, `aria-pressed=true` |
+| Filter tidak mungkin (Platformer + Mobile) | "0 game ditampilkan" + empty state `role="status"` |
+| Reset filter | kembali ke 4 game |
+| Viewport 375×812 | `scrollWidth === innerWidth` (375), tidak ada overflow horizontal |
+| Console | tanpa error |
+
+**Temuan yang diperbaiki**
+
+- `text-wrap-balance` / `text-wrap-pretty` bukan utilitas Tailwind yang valid → diganti `text-balance` / `text-pretty`.
+- `SiteHeader` memakai `href="/"` yang keluar dari situs pada GitHub Pages project site → diganti `import.meta.env.BASE_URL`.
+
+**Bukti perbaikan header**
+
+`dist/` disalin ke `<scratch>/gh-pages-sim/website/` lalu disajikan di `http://127.0.0.1:4180/website/` (meniru `user.github.io/website/`):
+
+```
+url        : /website/
+logo href  : "./"
+resolved   : http://127.0.0.1:4180/website/
+kartu      : 4
+```
+
+**Temuan yang belum diperbaiki**
+
+- Filter belum tersinkron ke URL, jadi state tidak bisa di-bookmark atau di-share.
+- Belum ada `og:image` / gambar cover game.
+- Belum ada test otomatis (Vitest belum dipasang).
+
+**Artefak**
+
+- `docs/screenshot-katalog.png` (desktop 1280×900)
+- `docs/screenshot-katalog-mobile.png` (mobile 375×812)

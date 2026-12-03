@@ -8,5 +8,18 @@
   "developer": "Team Salvato",
   "downloadUrl": "https://teamsalvato.itch.io/ddlc",
   "price": "Gratis",
-  "featured": false
+  "featured": false,
+  "longDescription": "DDLC sengaja memakai semua klise visual novel sekolah: klub sastra, empat karakter perempuan, puisi, dan suasana manis. Setengah jam pertama terasa seperti dating sim biasa. Setelah itu lapisan permainannya mulai terbuka, dan game ini memakai mediumnya sendiri sebagai bagian dari cerita. Kontennya berat — ada tema kesehatan mental dan gangguan psikologis — jadi baca peringatannya dulu.",
+  "highlights": [
+    "Gratis, sekitar 4–5 jam untuk sekali jalan",
+    "Banyak momen yang memanfaatkan medium game itu sendiri",
+    "Ada versi Plus dengan konten tambahan berbayar",
+    "Peringatan konten: kesehatan mental, gangguan psikologis"
+  ],
+  "channelVideos": [
+    {
+      "title": "Reaksi main DDLC",
+      "url": "https://www.youtube.com/@haskelip/search?query=doki%20doki"
+    }
+  ]
 }

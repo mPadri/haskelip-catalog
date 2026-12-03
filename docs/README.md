@@ -11,6 +11,7 @@ Katalog game statis untuk channel **HasKelip**, di-deploy ke GitHub Pages.
 | [03-progres.md](./03-progres.md) | Log progres per tahap dan rencana berikutnya |
 | [04-deploy.md](./04-deploy.md) | Deploy ke GitHub Pages dan rencana integrasi CMS |
 | [05-rencana-repo.md](./05-rencana-repo.md) | Rencana setup repo (belum dijalankan) |
+| [06-routing-dan-detail.md](./06-routing-dan-detail.md) | Hash routing dan halaman detail game |
 
 ## Status singkat
 
@@ -18,8 +19,9 @@ Katalog game statis untuk channel **HasKelip**, di-deploy ke GitHub Pages.
 - Katalog + filter: **selesai**
 - Branding HasKelip: **selesai**
 - Light theme + audit kontras WCAG: **selesai**
-- Verifikasi browser (desktop + mobile): **selesai**
-- Setup repo Git/GitHub: **baru dicatat, belum dijalankan**
+- Halaman detail + hash routing: **selesai**
+- Git lokal (branch `main`): **selesai**, 2 commit
+- Remote GitHub / Pages: **belum** (lihat `05-rencana-repo.md`)
 - CMS: **belum** (struktur konten sudah disiapkan)
 
-Screenshot: [desktop](./screenshot-katalog.png) · [mobile](./screenshot-katalog-mobile.png)
+Screenshot: [katalog desktop](./screenshot-katalog.png) · [katalog mobile](./screenshot-katalog-mobile.png) · [detail desktop](./screenshot-detail.png) · [detail mobile](./screenshot-detail-mobile.png)

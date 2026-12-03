@@ -1,3 +1,4 @@
+import { homePath } from '@/features/router/lib/hash-route'
 import { channel } from '@/features/site-shell/lib/links'
 import { GamepadIcon } from '@/shared/components/GamepadIcon'
 
@@ -6,7 +7,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-20 border-b border-line bg-surface/85 backdrop-blur-md">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <a
-          href={import.meta.env.BASE_URL}
+          href={homePath()}
           className="flex min-w-0 items-center gap-3"
           aria-label={`${channel.name} — beranda`}
         >

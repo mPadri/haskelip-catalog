@@ -4,6 +4,57 @@ Catatan kronologis. Entri terbaru di atas.
 
 ---
 
+## 2026-12-03 — Git setup + halaman detail
+
+### Git
+
+- `git init -b main`, commit baseline `3617f0c` (40 file).
+- Tambah `.gitattributes` (`* text=auto eol=lf`) untuk menghentikan warning LF→CRLF.
+- `.commandcode/taste` masuk `.gitignore` — taste bersifat personal, tidak perlu di repo publik.
+- Identitas commit: `mpadri <35441466+mPadri@users.noreply.github.com>`.
+- Remote GitHub **belum** dibuat (menunggu keputusan).
+
+### Halaman detail
+
+- `useHashRoute` + `gamePath`/`homePath` di `src/features/router/lib/hash-route.ts` (tanpa dependency).
+- `GameDetailPage`: breadcrumb, judul, deskripsi panjang, highlights, link video channel, panel Ringkasan sticky, tombol Unduh, plus bagian "Game lain dengan genre sama".
+- Halaman 404 untuk slug tidak dikenal.
+- `App` merutekan `#/game/<slug>` vs beranda, reset scroll, dan reset `document.title`.
+- Konten 4 game diperkaya: `longDescription`, `highlights`, `channelVideos`.
+
+### Bug yang ditemukan & diperbaiki saat implementasi
+
+| Masalah | Dampak | Perbaikan |
+| --- | --- | --- |
+| Skip link memakai `href="#main"` | Menimpa hash route → keluar dari halaman detail | Diganti `<button>` + `main.focus()` |
+| `<main>` tidak bisa difokus | Skip link tidak bekerja | `tabIndex={-1}` di ketiga `<main>` |
+| Logo header memakai `BASE_URL` | Tidak kembali ke katalog | Diganti `homePath()` |
+| `gamePath` diimpor tapi tak dipakai | `tsc` gagal (TS6133) | Import dibetulkan jadi `homePath` |
+
+### Verifikasi
+
+| Uji | Hasil |
+| --- | --- |
+| `npm run lint` | 0 error, 17 file |
+| `npm run build` | lolos, JS 247.40 kB (gzip 76.05 kB), CSS 24.78 kB |
+| Klik kartu → detail | hash `#/game/celeste`, H1 "Celeste", 4 section, judul dokumen ikut berubah |
+| Deep link `#/game/hollow-knight` | render langsung benar |
+| Slug tidak dikenal | halaman "Game tidak ditemukan" |
+| `history.back()` | kembali ke katalog, hash kosong, judul reset |
+| Viewport 375px | `scrollWidth == innerWidth`, tanpa overflow |
+| Celah sebelum footer | tidak ada (main berakhir 819, footer 899 — selisih = `mt-20` footer) |
+
+**Screenshot**: `docs/screenshot-detail.png`, `docs/screenshot-detail-mobile.png`
+
+**Berikutnya**
+
+1. Evaluasi pakai skill `web-design-guidelines`.
+2. Sinkronkan filter katalog ke URL (mis. `#/genre/...`) agar bisa di-share.
+3. Remote GitHub + aktifkan Pages.
+4. Ganti konten contoh dengan game asli channel.
+
+---
+
 ## 2026-12-03 — Konversi ke light theme
 
 **Permintaan**: tema jangan gelap, lebih ke light supaya enak dibaca mata.

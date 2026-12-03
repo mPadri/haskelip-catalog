@@ -21,7 +21,11 @@ export function GameCatalogPage() {
   const isFiltered = genre !== null || platform !== null
 
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 pb-8 sm:px-6">
+    <main
+      id="main"
+      tabIndex={-1}
+      className="mx-auto w-full max-w-6xl px-4 pb-8 outline-none sm:px-6"
+    >
       <section aria-labelledby="catalog-heading" className="mt-12 flex flex-col gap-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="flex flex-col gap-1">

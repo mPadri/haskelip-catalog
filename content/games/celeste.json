@@ -8,5 +8,18 @@
   "developer": "Maddy Makes Games",
   "downloadUrl": "https://store.steampowered.com/app/504230/Celeste/",
   "price": "Berbayar",
-  "featured": true
+  "featured": true,
+  "longDescription": "Celeste terlihat seperti platformer sulit biasa, tapi di baliknya ada cerita tentang kecemasan dan rasa tidak cukup. Madeline mendaki Gunung Celeste, dan setiap babnya membuka mekanik baru yang langsung dipakai di ruangan-ruangan buatan tangan. Kamu bisa mati ratusan kali, tapi respawn-nya instan — jadi frustrasinya pendek dan rasa berkembangnya terasa nyata.",
+  "highlights": [
+    "Kontrol dash dan climb yang sangat ketat dan responsif",
+    "Mode Assist untuk menurunkan kesulitan tanpa rasa malu",
+    "Level B-side dan C-side untuk tantangan tambahan",
+    "Soundtrack Lena Raine yang jadi ikon tersendiri"
+  ],
+  "channelVideos": [
+    {
+      "title": "First impression Celeste",
+      "url": "https://www.youtube.com/@haskelip/search?query=celeste"
+    }
+  ]
 }

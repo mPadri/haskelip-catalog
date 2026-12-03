@@ -9,6 +9,9 @@ export type Game = {
   downloadUrl: string
   price: string
   featured: boolean
+  longDescription?: string
+  highlights?: string[]
+  channelVideos?: Array<{ title: string; url: string }>
 }
 
 const modules = import.meta.glob<{ default: Game }>('../../../../content/games/*.json', {
@@ -37,4 +40,8 @@ export const platforms: string[] = [
 
 function fileNameWithoutExtension(path: string): string {
   return path.split('/').pop()!.replace(/\.json$/, '')
+}
+
+export function getGameBySlug(slug: string): Game | undefined {
+  return games.find((game) => game.slug === slug)
 }

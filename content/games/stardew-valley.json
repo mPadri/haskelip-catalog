@@ -8,5 +8,18 @@
   "developer": "ConcernedApe",
   "downloadUrl": "https://store.steampowered.com/app/413150/Stardew_Valley/",
   "price": "Berbayar",
-  "featured": false
+  "featured": false,
+  "longDescription": "Stardew Valley dimulai dari satu plot tanah warisan kakek dan berkembang jadi apa saja yang kamu mau: kebun sayur, peternakan, tambang, memancing, sampai hubungan dengan penduduk Pelican Town. Tidak ada timer yang memaksa, tapi setiap hari punya batas energi — jadi kamu selalu memilih prioritas. Cocok dimainkan pelan-pelan sambil ngobrol di live stream.",
+  "highlights": [
+    "Loop harian yang santai tapi bikin ketagihan",
+    "12 kandidat romansa dengan alur hubungan masing-masing",
+    "Tambang dan combat ringan untuk variasi",
+    "Modding komunitas yang sangat aktif"
+  ],
+  "channelVideos": [
+    {
+      "title": "Gameplay santai Stardew Valley",
+      "url": "https://www.youtube.com/@haskelip/search?query=stardew%20valley"
+    }
+  ]
 }

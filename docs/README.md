@@ -14,6 +14,7 @@ Katalog game statis untuk channel **HasKelip**, di-deploy ke GitHub Pages.
 | [06-routing-dan-detail.md](./06-routing-dan-detail.md) | Hash routing dan halaman detail game |
 | [07-audit-ui.md](./07-audit-ui.md) | Hasil audit Web Interface Guidelines (12 temuan, 11 diperbaiki) |
 | [08-alur-git.md](./08-alur-git.md) | Alur branch: kerja di `development`, rilis dari `main` |
+| [09-rencana-selanjutnya.md](./09-rencana-selanjutnya.md) | Backlog / rencana sesi berikutnya |
 
 ## Status singkat
 

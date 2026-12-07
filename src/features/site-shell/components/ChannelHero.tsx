@@ -10,7 +10,7 @@ export function ChannelHero() {
       <div className="flex flex-col gap-6">
         <p className="inline-flex w-fit items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-xs font-medium tracking-wide text-brand-strong">
           <GamepadIcon className="size-3.5" />
-          Clip · First Impression · Gameplay Live
+          Clip · First Impression · Gameplay
         </p>
 
         <div className="flex flex-col gap-4">
@@ -25,9 +25,7 @@ export function ChannelHero() {
             </span>
           </h1>
           <p className="max-w-2xl text-pretty text-base leading-relaxed text-ink-muted sm:text-lg">
-            Momen ngakak, first impression game terbaru, dan gameplay live yang pernah
-            mampir di channel. Semua game di sini punya tautan unduhan resmi, jadi kamu
-            bisa langsung coba sendiri.
+            First impression game terbaru, gameplay, tutorial dan informasi game terbaru.
           </p>
         </div>
 
@@ -40,14 +38,6 @@ export function ChannelHero() {
           >
             <GamepadIcon className="size-4" />
             Kunjungi YouTube
-          </a>
-          <a
-            className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface-raised px-5 py-2.5 text-sm font-semibold text-ink transition-colors duration-150 hover:border-brand hover:text-brand-strong"
-            href={channel.youtubeLive}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Tonton Live
           </a>
         </div>
 
@@ -66,15 +56,15 @@ export function ChannelHero() {
             </dd>
           </div>
           <div className="flex items-center gap-2">
-            <dt className="sr-only">TikTok</dt>
+            <dt className="sr-only">Telegram</dt>
             <dd>
               <a
                 className="hover:text-brand-strong"
-                href={channel.tiktok}
+                href={channel.telegram}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                tiktok.com/{channel.handle}
+                t.me/{channel.name.toLowerCase()}
               </a>
             </dd>
           </div>

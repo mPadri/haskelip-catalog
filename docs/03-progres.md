@@ -4,6 +4,41 @@ Catatan kronologis. Entri terbaru di atas.
 
 ---
 
+## 2026-12-07 — Skema konten untuk Pages CMS
+
+**Keputusan**: CMS dipilih **Pages CMS** (login GitHub langsung, tanpa OAuth proxy). Ini menaikkan prioritas CMS di atas pengisian konten, karena konten asli akan diinput dari panel CMS, bukan edit JSON manual.
+
+**Perubahan**
+
+- `.pages.yml` baru di root repo: koleksi `games` → `content/games`, `filename: '{primary}.json'`, `view.primary: title`. Field: `title`, `description`, `genre`, `platforms` (select multiple), `releaseYear`, `developer`, `downloadUrl`, `price` (select), `featured`, `longDescription`, `highlights` (list, maks 6), `channelVideos` (list of object).
+- **Field `slug` dihapus dari tipe maupun dari 4 JSON.** Loader kini menurunkan `slug` dari nama file (`src/features/game-catalog/lib/games.ts`). Alasannya: CMS membuat/mengganti nama file dari `title`, sehingga `slug` manual pasti bisa tidak sinkron dan memicu error slug-mismatch. Sekarang hanya ada satu sumber kebenaran: nama file.
+- `Game` menjadi `GameData & { slug: string }`; `slug` dihitung saat modul dimuat.
+- Dokumentasi disesuaikan: `01-setup.md` (aturan slug), `04-deploy.md` (bagian Pages CMS + langkah aktivasi), `09-rencana-selanjutnya.md` (backlog ditulis ulang), `README.md`, `docs/README.md`.
+
+**Verifikasi**
+
+| Uji | Hasil |
+| --- | --- |
+| `npm run build` | lolos, JS 246.70 kB (gzip 76.07 kB), CSS 25.67 kB (gzip 5.58 kB), 34 modul |
+| `npm run lint` | 0 warning, 0 error, 17 file |
+| Slug di bundle | `celeste`, `doki-doki`, `hollow-knight`, `stardew-valley` terbentuk dari nama file |
+| Katalog (browser) | 4 kartu, 4 heading benar, href `#/game/celeste` |
+| Detail `#/game/doki-doki-literature-club` | H1 benar, judul dokumen ikut, tombol Unduh benar, 4 section |
+
+**Catatan proses**: percobaan pertama menghapus `slug` memakai `Get-Content` PowerShell 5.1 dan merusak encoding (em dash jadi mojibake). File di-restore dari git lalu dikerjakan ulang dengan Node `readFileSync(utf8)`. Untuk edit konten JSON di mesin ini, jangan pakai `Get-Content`/`Set-Content` polos.
+
+**Berikutnya**
+
+1. Aktivasi repo di dashboard Pages CMS (manual, di luar kode).
+2. Isi konten game asli dari CMS.
+3. Setelah daftar genre final, ubah `genre` jadi `select`.
+
+**Susulan (permintaan)**: baris "Harga" dihapus dari panel Ringkasan halaman detail (`GameDetailPage.tsx`). Ringkasan kini berisi Developer, Rilis, Genre, Platform.
+
+**Susulan 2 (permintaan)**: chip harga di kartu katalog juga dihapus. Karena tidak ada lagi tempat menampilkannya, field `price` dibuang total: tipe `GameData`, 4 file JSON, `.pages.yml`, dan dokumentasi (`01-setup.md`, `04-deploy.md`, `09-rencana-selanjutnya.md`). Kartu kini menampilkan chip Unggulan / Genre / Platform saja. Verifikasi: `article ul li` tidak memuat "Berbayar"/"Gratis", `dl` hanya 4 label, teks harga tidak ada di halaman katalog maupun detail, build + lint lolos.
+
+---
+
 ## 2026-12-03 — Deploy ke GitHub Pages
 
 **Live**: https://mpadri.github.io/haskelip-catalog/

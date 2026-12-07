@@ -1,0 +1,94 @@
+content:
+  - name: games
+    label: Game
+    type: collection
+    path: content/games
+    filename: '{primary}.json'
+    view:
+      fields: [title, genre, releaseYear, featured]
+      primary: title
+      sort: [title, genre, releaseYear]
+      search: [title, developer, genre]
+      default:
+        sort: title
+        order: asc
+    create:
+      label: Tambah game
+    fields:
+      - name: title
+        label: Judul
+        type: string
+        required: true
+        options:
+          maxlength: 120
+      - name: description
+        label: Deskripsi singkat
+        type: text
+        required: true
+        description: Tampil di kartu katalog (dipotong 3 baris).
+        options:
+          maxlength: 300
+      - name: genre
+        label: Genre
+        type: string
+        required: true
+        description: 'Harus konsisten dengan genre lain. Genre yang sudah dipakai: Platformer, Metroidvania, Visual Novel, Simulation.'
+      - name: platforms
+        label: Platform
+        type: select
+        required: true
+        options:
+          multiple: true
+          min: 1
+          values: [PC, Switch, PlayStation, Xbox, Mobile]
+      - name: releaseYear
+        label: Tahun rilis
+        type: number
+        required: true
+        options:
+          min: 1970
+          max: 2100
+      - name: developer
+        label: Developer
+        type: string
+        required: true
+      - name: downloadUrl
+        label: URL unduh
+        type: string
+        required: true
+        description: Tautan ke toko resmi penerbit.
+        pattern:
+          regex: '^https?://'
+          message: 'URL harus diawali http:// atau https://'
+      - name: featured
+        label: Unggulan
+        type: boolean
+        default: false
+      - name: longDescription
+        label: Deskripsi panjang
+        type: text
+        description: Tampil di halaman detail. Kalau kosong, dipakai deskripsi singkat.
+      - name: highlights
+        label: Yang bikin menarik
+        type: string
+        list:
+          max: 6
+      - name: channelVideos
+        label: Video channel
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+          - name: title
+            label: Judul video
+            type: string
+            required: true
+          - name: url
+            label: URL video
+            type: string
+            required: true
+            pattern:
+              regex: '^https://'
+              message: 'URL harus diawali https://'

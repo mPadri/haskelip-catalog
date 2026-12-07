@@ -50,23 +50,27 @@ Catatan di PowerShell: bungkus ref dengan kutip (`'@e11'`), jika tidak `@` dibac
 
 ## Menambah game
 
+Lewat [Pages CMS](https://app.pagescms.org) (lihat [`04-deploy.md`](./04-deploy.md#pages-cms)) atau manual:
+
 1. Buat file baru di `content/games/<slug>.json`.
-2. Nama file **harus sama** dengan field `slug` (loader akan error jika beda).
+2. **Nama file = URL game.** Loader menurunkan `slug` dari nama file (`src/features/game-catalog/lib/games.ts`), jadi `celeste.json` → `#/game/celeste`. Tidak ada field `slug` di JSON. Ganti nama file = ganti URL.
 3. Jalankan `npm run dev` — game langsung muncul tanpa mengubah kode.
+
+Nama file harus huruf kecil, angka, dan strip saja. Rename file akan mematikan link lama yang sudah tersebar, jadi tentukan slug sekali dan jangan diubah.
 
 Field yang wajib ada:
 
 ```json
 {
   "title": "Judul Game",
-  "slug": "judul-game",
   "description": "Deskripsi singkat.",
   "genre": "Platformer",
   "platforms": ["PC", "Switch"],
   "releaseYear": 2024,
   "developer": "Nama Studio",
   "downloadUrl": "https://contoh.com/unduh",
-  "price": "Gratis",
   "featured": false
 }
 ```
+
+Field opsional: `longDescription`, `highlights[]`, `channelVideos[]` (`title` + `url`).

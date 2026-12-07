@@ -1,13 +1,11 @@
 {
   "title": "Stardew Valley",
-  "slug": "stardew-valley",
   "description": "Simulasi pertanian yang santai: kelola ladang, berteman dengan penduduk desa, dan bangun hidup baru di lembah.",
   "genre": "Simulation",
   "platforms": ["PC", "Switch", "PlayStation", "Xbox", "Mobile"],
   "releaseYear": 2016,
   "developer": "ConcernedApe",
   "downloadUrl": "https://store.steampowered.com/app/413150/Stardew_Valley/",
-  "price": "Berbayar",
   "featured": false,
   "longDescription": "Stardew Valley dimulai dari satu plot tanah warisan kakek dan berkembang jadi apa saja yang kamu mau: kebun sayur, peternakan, tambang, memancing, sampai hubungan dengan penduduk Pelican Town. Tidak ada timer yang memaksa, tapi setiap hari punya batas energi — jadi kamu selalu memilih prioritas. Cocok dimainkan pelan-pelan sambil ngobrol di live stream.",
   "highlights": [

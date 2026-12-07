@@ -50,7 +50,6 @@ export function GameDetailPage({ slug }: { slug: string }) {
     { label: 'Developer', value: game.developer },
     { label: 'Rilis', value: String(game.releaseYear) },
     { label: 'Genre', value: game.genre },
-    { label: 'Harga', value: game.price },
     { label: 'Platform', value: game.platforms.join(', ') },
   ]
 

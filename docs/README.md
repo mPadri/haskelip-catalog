@@ -27,6 +27,6 @@ Katalog game statis untuk channel **HasKelip**, di-deploy ke GitHub Pages.
 - Git lokal + remote GitHub (`mPadri/haskelip-catalog`): **selesai**
 - Deploy GitHub Pages: **selesai** → https://mpadri.github.io/haskelip-catalog/
 - Branch `development` untuk pengerjaan, `main` untuk rilis: **aktif** (lihat `08-alur-git.md`)
-- CMS: **belum** (struktur konten sudah disiapkan)
+- CMS: **Pages CMS** — `.pages.yml` sudah ada; aktivasi repo di dashboard belum (lihat `09-rencana-selanjutnya.md`)
 
 Screenshot: [katalog desktop](./screenshot-katalog.png) · [katalog mobile](./screenshot-katalog-mobile.png) · [detail desktop](./screenshot-detail.png) · [detail mobile](./screenshot-detail-mobile.png)

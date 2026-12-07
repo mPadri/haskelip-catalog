@@ -29,7 +29,6 @@ export function GameCard({ game }: { game: Game }) {
           </li>
         ) : null}
         <li className="rounded-md bg-surface-muted px-2 py-1">{game.genre}</li>
-        <li className="rounded-md bg-surface-muted px-2 py-1">{game.price}</li>
         <li className="max-w-full truncate rounded-md bg-surface-muted px-2 py-1">
           {game.platforms.join(', ')}
         </li>

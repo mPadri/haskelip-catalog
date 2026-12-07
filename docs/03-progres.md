@@ -4,6 +4,23 @@ Catatan kronologis. Entri terbaru di atas.
 
 ---
 
+## 2026-12-07 — Rilis ke produksi (merge development → main)
+
+Merge `--no-ff`, commit `54d9e58`. Build + lint diverifikasi di `main` sebelum push (prinsip `08-alur-git.md`).
+
+| Uji | Hasil |
+| --- | --- |
+| `npm run build` / `npm run lint` di `main` | lolos, 0 error |
+| File ter-track | 51 file; tidak ada `node_modules`, `dist`, `.commandcode` |
+| Workflow "Deploy to GitHub Pages" run #5 | `completed` / `success` |
+| Bundle live | `assets/index-UV5zeCNW.js` (sama dengan build lokal) |
+| Live — katalog | 4 kartu, chip Unggulan/Genre/Platform, tanpa harga |
+| Live — detail `#/game/celeste` | H1 "Celeste", Ringkasan 4 baris, tanpa harga |
+
+`.pages.yml` sekarang ada di `main`, jadi Pages CMS bisa langsung connect ke branch itu.
+
+---
+
 ## 2026-12-07 — Skema konten untuk Pages CMS
 
 **Keputusan**: CMS dipilih **Pages CMS** (login GitHub langsung, tanpa OAuth proxy). Ini menaikkan prioritas CMS di atas pengisian konten, karena konten asli akan diinput dari panel CMS, bukan edit JSON manual.

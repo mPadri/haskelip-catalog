@@ -4,6 +4,19 @@ Catatan kronologis. Entri terbaru di atas.
 
 ---
 
+## 2026-12-07 — Sesi ditutup: backlog diperbarui
+
+Backlog di [09-rencana-selanjutnya.md](./09-rencana-selanjutnya.md) ditulis ulang sesuai kondisi akhir sesi:
+
+- `main` live dengan `.pages.yml`; tidak ada pekerjaan kode yang menggantung.
+- Prioritas #1 tetap aktivasi Pages CMS (manual, di browser), #2 isi konten asli dari CMS.
+- Ditambahkan bagian **Perangkap yang sudah ditemukan**: jangan edit konten JSON dengan `Get-Content`/`Set-Content` PowerShell 5.1 (merusak UTF-8), jangan tambah `slug` manual, dan heredoc tidak jalan di PowerShell.
+- Ditambahkan catatan hapus 4 game contoh begitu konten asli siap.
+
+Status `docs/README.md` diperbarui: `.pages.yml` sudah live, konten masih 4 game contoh. Dev server dimatikan (`npm run dev`, port 5173 bebas). Branch `development` sinkron dengan `origin` di `de8c97b`.
+
+---
+
 ## 2026-12-07 — Rilis ke produksi (merge development → main)
 
 Merge `--no-ff`, commit `54d9e58`. Build + lint diverifikasi di `main` sebelum push (prinsip `08-alur-git.md`).

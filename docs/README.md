@@ -12,7 +12,9 @@ Katalog game statis untuk channel **HasKelip**, di-deploy ke GitHub Pages.
 | [04-deploy.md](./04-deploy.md) | Deploy ke GitHub Pages dan rencana integrasi CMS |
 | [05-rencana-repo.md](./05-rencana-repo.md) | Rencana setup repo (belum dijalankan) |
 | [06-routing-dan-detail.md](./06-routing-dan-detail.md) | Hash routing dan halaman detail game |
-| [07-audit-ui.md](./07-audit-ui.md) | Hasil audit Web Interface Guidelines (12 temuan, belum diperbaiki) |
+| [07-audit-ui.md](./07-audit-ui.md) | Hasil audit Web Interface Guidelines (12 temuan, 11 diperbaiki) |
+| [08-alur-git.md](./08-alur-git.md) | Alur branch: kerja di `development`, rilis dari `main` |
+| [09-rencana-selanjutnya.md](./09-rencana-selanjutnya.md) | Backlog / rencana sesi berikutnya |
 
 ## Status singkat
 
@@ -21,9 +23,10 @@ Katalog game statis untuk channel **HasKelip**, di-deploy ke GitHub Pages.
 - Branding HasKelip: **selesai**
 - Light theme + audit kontras WCAG: **selesai**
 - Halaman detail + hash routing: **selesai**
-- Audit UI (Web Interface Guidelines): **selesai**, 12 temuan belum diperbaiki
-- Git lokal (branch `main`): **selesai**, 2 commit
-- Remote GitHub / Pages: **belum** (lihat `05-rencana-repo.md`)
-- CMS: **belum** (struktur konten sudah disiapkan)
+- Audit UI (Web Interface Guidelines): **selesai**, 11/12 diperbaiki
+- Git lokal + remote GitHub (`mPadri/haskelip-catalog`): **selesai**
+- Deploy GitHub Pages: **selesai** → https://mpadri.github.io/haskelip-catalog/
+- Branch `development` untuk pengerjaan, `main` untuk rilis: **aktif** (lihat `08-alur-git.md`)
+- CMS: **Pages CMS** — `.pages.yml` sudah ada; aktivasi repo di dashboard belum (lihat `09-rencana-selanjutnya.md`)
 
 Screenshot: [katalog desktop](./screenshot-katalog.png) · [katalog mobile](./screenshot-katalog-mobile.png) · [detail desktop](./screenshot-detail.png) · [detail mobile](./screenshot-detail-mobile.png)

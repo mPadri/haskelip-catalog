@@ -48,11 +48,11 @@ export function SiteHeader() {
             <li>
               <a
                 className="hidden rounded-lg px-3 py-2 text-sm text-ink-muted transition-colors duration-150 hover:bg-surface-muted hover:text-ink sm:inline-flex"
-                href={channel.tiktok}
+                href={channel.telegram}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                TikTok
+                Telegram
               </a>
             </li>
             <li>

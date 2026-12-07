@@ -39,9 +39,45 @@ Pilihan CMS untuk GitHub Pages (statis, tanpa server):
 
 Langkah saat mulai integrasi:
 
-1. Tambah `public/admin/index.html` dan `public/admin/config.yml`.
-2. Definisikan koleksi `games` yang menunjuk ke `content/games` dengan field sesuai tipe `Game`.
-3. Pasang jalur autentikasi sesuai CMS yang dipilih.
+1. Definisikan koleksi `games` yang menunjuk ke `content/games` dengan field sesuai tipe `Game`.
+2. Pasang jalur autentikasi sesuai CMS yang dipilih.
+
+Pages CMS **tidak** butuh `public/admin/index.html` atau `config.yml` — cukup satu `.pages.yml` di root repo, di luar build Vite.
+
+## Pages CMS
+
+Dipilih **Pages CMS** karena login langsung dengan GitHub — tanpa OAuth proxy/worker seperti Decap atau Sveltia.
+
+Status: **`.pages.yml` sudah ada di root repo**. Sisa langkah ada di sisi dashboard (tidak bisa dikerjakan dari kode):
+
+1. Buka <https://app.pagescms.org>, login dengan GitHub.
+2. **Connect repository** → pilih `mPadri/haskelip-catalog`, branch `main`.
+3. Panel **Game** langsung muncul. Tambah/edit game dari situ; setiap save = commit ke repo → GitHub Actions → Pages.
+4. Kembali ke menu **Configuration** untuk mengedit `.pages.yml` dengan validasi.
+
+Koleksi `games` di `.pages.yml`:
+
+| Field | Tipe | Catatan |
+| --- | --- | --- |
+| `title` | string | Nama file diturunkan dari sini (`{primary}.json`) |
+| `description` | text | Dipotong 3 baris di kartu |
+| `genre` | string | Bebas, dengan catatan genre yang sudah dipakai |
+| `platforms` | select (multiple) | `PC`, `Switch`, `PlayStation`, `Xbox`, `Mobile` |
+| `releaseYear` | number | 1970–2100 |
+| `developer` | string | |
+| `downloadUrl` | string | Wajib `http(s)://` |
+| `featured` | boolean | Badge "Unggulan" |
+| `longDescription` | text | Fallback ke `description` jika kosong |
+| `highlights` | string (list, maks 6) | Bagian "Yang bikin menarik" |
+| `channelVideos` | object (list) | `title` + `url` |
+
+**Tidak ada field `slug`.** Slug diturunkan dari nama file oleh loader, dan nama file dibuat dari `title` lewat `filename: '{primary}.json'`. Ini mencegah error slug-mismatch yang dulu bisa terjadi saat file di-rename.
+
+Batasan:
+
+- Genre masih `string`, bukan `select`, supaya genre baru bisa ditambah tanpa mengedit `.pages.yml`. Konsekuensinya salah ketik genre akan membuat filter baru — cek ejaan sebelum simpan.
+- Rename entry lewat CMS = mengubah URL game. Link lama jadi mati.
+- Tambah opsi platform baru harus lewat **Configuration** di dashboard.
 
 ## Batasan yang perlu diingat
 

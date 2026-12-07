@@ -1,13 +1,11 @@
 {
   "title": "Doki Doki Literature Club!",
-  "slug": "doki-doki-literature-club",
   "description": "Visual novel gratis yang tampak manis lalu berbelok tajam. Cerita psikologis dengan peringatan konten serius.",
   "genre": "Visual Novel",
   "platforms": ["PC", "PlayStation", "Xbox"],
   "releaseYear": 2017,
   "developer": "Team Salvato",
   "downloadUrl": "https://teamsalvato.itch.io/ddlc",
-  "price": "Gratis",
   "featured": false,
   "longDescription": "DDLC sengaja memakai semua klise visual novel sekolah: klub sastra, empat karakter perempuan, puisi, dan suasana manis. Setengah jam pertama terasa seperti dating sim biasa. Setelah itu lapisan permainannya mulai terbuka, dan game ini memakai mediumnya sendiri sebagai bagian dari cerita. Kontennya berat — ada tema kesehatan mental dan gangguan psikologis — jadi baca peringatannya dulu.",
   "highlights": [

@@ -20,7 +20,9 @@ npm run lint       # oxlint
 
 ## Menambah game
 
-Tambah file JSON di `content/games/<slug>.json`; nama file harus sama dengan field `slug`. Lihat [`docs/01-setup.md`](docs/01-setup.md) untuk skema lengkap.
+Cara termudah: lewat [Pages CMS](https://app.pagescms.org) — config ada di `.pages.yml`, panduan di [`docs/04-deploy.md`](docs/04-deploy.md#pages-cms).
+
+Manual: tambah file JSON di `content/games/<slug>.json`. **Nama file menentukan URL game** (`celeste.json` → `#/game/celeste`); tidak ada field `slug` di JSON. Skema lengkap di [`docs/01-setup.md`](docs/01-setup.md).
 
 ## Dokumentasi
 

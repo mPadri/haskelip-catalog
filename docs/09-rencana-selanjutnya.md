@@ -2,35 +2,38 @@
 
 Catatan untuk sesi berikutnya. Urutan = prioritas yang disarankan.
 
-Status per akhir sesi 2026-12-07: `main` sudah live dengan `.pages.yml`, field `price` dan `slug` manual sudah dihapus. Tidak ada pekerjaan kode yang menggantung.
+Status per 2026-12-08: **Pages CMS sudah aktif dan terverifikasi** (connect ke `main`, edit uji `0a53b09` live). `main` sudah live. Sisa pekerjaan: isi konten asli dari CMS.
 
-## 1. Aktifkan Pages CMS — langkah manual, di browser
+## 1. Sinkronkan `development` dengan `main`
 
-`.pages.yml` sudah ada di `main` dan sudah memetakan semua field `Game`. Yang tersisa hanya di dashboard:
+CMS commit langsung ke `main`, jadi `main` lebih maju dari `development` untuk file konten:
 
-1. <https://app.pagescms.org> → login GitHub.
-2. **Connect repository** → `mPadri/haskelip-catalog`, branch `main`.
-3. Cek panel **Game** muncul dan keempat entri contoh terbaca.
-4. Uji satu edit kecil → save → pastikan commit masuk dan Actions deploy jalan.
-5. Setelah itu baru isi konten asli (lihat #2).
+- `main` = `0a53b09` (CMS), `development` = `65775f7` (docs).
+- `content/games/stardew-valley.json` di `development` masih `genre: "Simulation"`, sementara live sudah `"Simulation RPG"`.
+- Tanpa sinkronisasi, dev server lokal menampilkan konten yang berbeda dari produksi.
 
-Kalau saat connect belum bisa memilih branch, pastikan `.pages.yml` terlihat di `main` (sudah, commit `54d9e58`). Detail di [04-deploy.md](./04-deploy.md#pages-cms).
+```bash
+git switch development
+git merge origin/main     # tidak konflik: development tidak menyentuh file konten
+```
 
 ## 2. Konten game asli channel — dikerjakan dari CMS
 
-Input langsung lewat panel CMS, bukan edit JSON manual. Per game isi: `title`, `description`, `genre`, `platforms`, `releaseYear`, `developer`, `downloadUrl`, `featured`, plus opsional `longDescription`, `highlights[]`, `channelVideos[]`.
+Input langsung lewat panel CMS, bukan edit JSON manual (Pages CMS sudah terbukti bisa commit → deploy). Per game isi: `title`, `description`, `genre`, `platforms`, `releaseYear`, `developer`, `downloadUrl`, `featured`, plus opsional `longDescription`, `highlights[]`, `channelVideos[]`.
 
 - Nama file dibuat otomatis dari `title` (`{primary}.json`) — **slug = nama file**, jadi judul yang diketik menentukan URL (`#/game/<slug>`).
-- `genre` masih teks bebas: pakai ejaan yang sama dengan genre lain, kalau tidak filter katalog dapat kategori baru.
-- Belum ada field `price` — harga sudah sengaja dihapus dari situs. Jangan ditambahkan lagi tanpa mengubah tipe dan komponen.
+- **Rename lewat CMS = URL berubah**, link lama mati. Hati-hati mengedit `title` game yang sudah dibagikan.
+- `genre` masih teks bebas: pakai ejaan yang sama dengan genre lain, kalau tidak filter katalog dapat kategori baru (sudah terjadi: `Simulation RPG`).
+- Belum ada field `price` — harga sudah sengaja dihapus. Jangan ditambahkan lagi tanpa mengubah tipe dan komponen.
 - Setelah data asli masuk, perbarui screenshot di `docs/` (katalog & detail, desktop + mobile).
 
 ## 3. Sisa kecil
 
+- **Perbarui catatan genre di `.pages.yml`** — deskripsi field `genre` masih menyebut `Platformer, Metroidvania, Visual Novel, Simulation`, padahal sekarang ada `Simulation RPG`. Catatan basi ini menyesatkan editor CMS.
 - Pindahkan `genre` jadi `select` setelah daftar genre final (hindari salah ketik filter).
 - **#12 audit** `overscroll-behavior: contain` pada panel sticky — hanya kalau panel diberi konten ber-scroll (`GameDetailPage.tsx`).
 - **Test otomatis** (Vitest belum dipasang): minimal untuk `games.ts` (slug dari nama file, filter) dan `hash-route.ts` (parse/encode).
-- **Branch protection** `main` (Settings → Branches): wajib PR + status check `build` sebelum merge. Relevan karena CMS commit langsung ke `main`.
+- **Branch protection** `main` (Settings → Branches): wajib PR + status check `build` sebelum merge. **Jangan aktifkan sebelum CMS dipindah ke alur PR** — branch protection akan memblokir commit langsung CMS ke `main`.
 - Hapus 4 game contoh (`content/games/*.json`) setelah konten asli siap, supaya katalog tidak menampilkan entri palsu.
 
 ## 4. Opsional / nanti
@@ -44,6 +47,7 @@ Input langsung lewat panel CMS, bukan edit JSON manual. Per game isi: `title`, `
 
 ```bash
 git switch development
+git merge origin/main      # CMS commit langsung ke main — wajib disinkronkan
 git pull origin development
 npm ci
 npm run dev
@@ -53,10 +57,11 @@ Catatan Windows: `npm` bisa diblokir execution policy — pakai `npm.cmd run dev
 
 Kerjakan di `development`; rilis ke `main` hanya saat sudah oke (lihat [08-alur-git.md](./08-alur-git.md)).
 
-Catatan: Pages CMS membaca branch yang dipilih saat connect. Kalau mau konten diedit di `development` dulu, connect dengan branch itu, lalu merge ke `main` untuk rilis.
+Catatan: Pages CMS ter-connect ke `main`. Setiap edit CMS langsung tayang dan membuat `main` maju dari `development`, jadi pull/merge `main` ke branch kerja sebelum mulai.
 
 ## Perangkap yang sudah ditemukan (jangan diulang)
 
 - **Jangan edit file konten dengan `Get-Content`/`Set-Content` polos di PowerShell 5.1** — membaca UTF-8 sebagai ANSI dan merusak em dash. Pakai Node (`readFileSync(..., 'utf8')`) atau tool edit file.
 - **Jangan menambah field `slug` manual** — loader menurunkannya dari nama file; field manual hanya menciptakan sumber ketidaksinkronan.
+- **Jangan mengandalkan file konten lokal sebagai cermin produksi** — CMS menulis langsung ke `main`. `development` bisa tertinggal.
 - Heredoc `<<'EOF'` tidak jalan di PowerShell; tulis pesan commit ke file lalu `git commit -F <file>`.

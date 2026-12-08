@@ -32,7 +32,7 @@ content:
         label: Genre
         type: string
         required: true
-        description: 'Harus konsisten dengan genre lain. Genre yang sudah dipakai: Platformer, Metroidvania, Visual Novel, Simulation.'
+        description: 'Harus konsisten dengan genre lain. Genre yang sudah dipakai: Platformer, Metroidvania, Visual Novel, Simulation RPG.'
       - name: platforms
         label: Platform
         type: select

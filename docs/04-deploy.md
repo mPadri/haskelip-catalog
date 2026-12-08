@@ -48,12 +48,20 @@ Pages CMS **tidak** butuh `public/admin/index.html` atau `config.yml` — cukup 
 
 Dipilih **Pages CMS** karena login langsung dengan GitHub — tanpa OAuth proxy/worker seperti Decap atau Sveltia.
 
-Status: **`.pages.yml` sudah ada di root repo**. Sisa langkah ada di sisi dashboard (tidak bisa dikerjakan dari kode):
+Status: **aktif dan terverifikasi (2026-12-08)**. Repo ter-connect ke branch `main`; edit uji (`genre` Stardew Valley → `Simulation RPG`) tersimpan sebagai commit `0a53b09` dan langsung live lewat workflow run `48036403408`.
+
+Langkah di dashboard (sudah dilakukan):
 
 1. Buka <https://app.pagescms.org>, login dengan GitHub.
 2. **Connect repository** → pilih `mPadri/haskelip-catalog`, branch `main`.
 3. Panel **Game** langsung muncul. Tambah/edit game dari situ; setiap save = commit ke repo → GitHub Actions → Pages.
 4. Kembali ke menu **Configuration** untuk mengedit `.pages.yml` dengan validasi.
+
+Konsekuensi yang perlu diingat:
+
+- **Commit CMS langsung ke `main` = langsung tayang.** Tidak ada review. Jangan aktifkan branch protection wajib-PR kecuali CMS ikut dipindah ke alur PR, karena proteksi akan memblokir commit CMS.
+- Pages CMS menulis JSON dengan formatnya sendiri (array dipecah multi-baris, tanpa newline di akhir file), jadi diff bisa tampak lebih besar dari perubahan sebenarnya.
+- Setiap commit CMS membuat `main` maju dari `development`; sinkronkan dengan `git merge origin/main` di branch kerja.
 
 Koleksi `games` di `.pages.yml`:
 

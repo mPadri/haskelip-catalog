@@ -4,6 +4,44 @@ Catatan kronologis. Entri terbaru di atas.
 
 ---
 
+## 2026-12-08 — Pages CMS aktif dan terverifikasi
+
+**Status: aktivasi selesai.** Repo ter-connect di dashboard Pages CMS ke branch `main`, panel **Game** terbaca, dan satu edit uji berhasil sampai ke produksi.
+
+**Bukti uji end-to-end**
+
+| Tahap | Hasil |
+| --- | --- |
+| Connect repository | `mPadri/haskelip-catalog`, branch `main` |
+| Panel Game | 4 entri contoh terbaca |
+| Edit uji | `genre` Stardew Valley: `Simulation` → `Simulation RPG` |
+| Commit CMS | `0a53b09` "Update content/games/stardew-valley.json (via Pages CMS)" di `main` |
+| Workflow | run `48036403408` — `completed` / `success` |
+| Live | HTTP 200, bundle `assets/index-6yGqG7Wc.js` memuat `Simulation RPG`, string `"Simulation"` lama sudah tidak ada |
+
+**Catatan dari edit uji**
+
+- Pages CMS menulis JSON dengan format berbeda: array `platforms` dipecah ke banyak baris dan file tidak lagi diakhiri newline. Aman untuk loader, tapi diff jadi lebih besar dari isi perubahan sebenarnya.
+- Genre `Simulation RPG` adalah genre baru, jadi filter katalog sekarang punya kategori tambahan. Daftar genre di deskripsi field `genre` pada `.pages.yml` (`Platformer, Metroidvania, Visual Novel, Simulation`) sudah tidak akurat.
+
+**Divergensi branch setelah CMS aktif**
+
+CMS commit langsung ke `main`, sehingga `main` (`0a53b09`) lebih maju dari `development` (`65775f7`) untuk file konten. File `content/games/stardew-valley.json` di lokal `development` masih `"Simulation"`, jadi dev server lokal tidak menampilkan perubahan CMS.
+
+- `git merge-base` = `453116d`.
+- `main` punya: merge `54d9e58` + CMS `0a53b09`.
+- `development` punya: 3 commit docs (`b0881ea`, `de8c97b`, `65775f7`).
+
+Aman saat nanti merge `development` → `main`: `development` tidak pernah menyentuh `stardew-valley.json` sejak `453116d`, jadi merge memakai versi CMS tanpa konflik. Tapi selama celah ini terbuka, **konten di lokal berbeda dari live** — perlu `merge main` ke `development` supaya dev server mencerminkan kondisi produksi.
+
+**Berikutnya**
+
+1. Sinkronkan `development` dengan `main` (isi konten CMS + merge commit rilis).
+2. Perbarui catatan genre di `.pages.yml` agar tidak menyesatkan editor.
+3. Isi konten game asli dari panel CMS.
+
+---
+
 ## 2026-12-07 — Sesi ditutup: backlog diperbarui
 
 Backlog di [09-rencana-selanjutnya.md](./09-rencana-selanjutnya.md) ditulis ulang sesuai kondisi akhir sesi:

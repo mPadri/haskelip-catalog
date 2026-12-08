@@ -4,6 +4,27 @@ Catatan kronologis. Entri terbaru di atas.
 
 ---
 
+## 2026-12-08 — Rencana beranda 6 terbaru + halaman daftar berpaginasi
+
+**Tidak ada perubahan kode.** Permintaan dicatat sebagai rencana untuk sesi berikutnya: **[10-beranda-terbaru-dan-pagination.md](./10-beranda-terbaru-dan-pagination.md)**.
+
+Isi permintaan:
+
+1. Beranda maksimal **6 kartu**, diurutkan dari **tanggal postingan terbaru**.
+2. **Text link** di bawah grid beranda menuju halaman baru berisi semua game, dengan **pagination**.
+
+Keputusan yang disepakati: dasar urutan = tanggal postingan (field baru `postedAt`), game tanpa tanggal ditaruh paling bawah, filter genre/platform dipindah dari beranda ke halaman daftar, 9 game per halaman (3×3), text link di bawah grid.
+
+Temuan saat membaca kode (masuk ke rencana):
+
+- Markup grid kartu **terduplikasi** di `GameCatalogPage.tsx` dan `GameDetailPage.tsx` → dipecah jadi komponen `GameGrid`.
+- Efek scroll-to-top di `App.tsx` bergantung pada `[path, slug]`, sehingga pindah halaman lewat `?page=` tidak akan scroll ke atas → perlu tambah `page` ke dependency.
+- `useHashRoute()` sudah mem-parse query string, jadi pagination bisa dibuat tanpa dependency baru.
+
+**Berikutnya**: implementasi sesuai rencana di sesi selanjutnya. Konten game asli diisi sendiri oleh pemilik lewat CMS.
+
+---
+
 ## 2026-12-08 — Pages CMS aktif dan terverifikasi
 
 **Status: aktivasi selesai.** Repo ter-connect di dashboard Pages CMS ke branch `main`, panel **Game** terbaca, dan satu edit uji berhasil sampai ke produksi.

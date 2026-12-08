@@ -2,22 +2,15 @@
 
 Catatan untuk sesi berikutnya. Urutan = prioritas yang disarankan.
 
-Status per 2026-12-08: **Pages CMS sudah aktif dan terverifikasi** (connect ke `main`, edit uji `0a53b09` live). `main` sudah live. Sisa pekerjaan: isi konten asli dari CMS.
+Status per 2026-12-08 (akhir sesi): **Pages CMS sudah aktif dan terverifikasi** (connect ke `main`, edit uji `0a53b09` live). `development` sudah disinkronkan dengan `main` (merge `9b785fe`). Konten game asli **diisi sendiri oleh pemilik** lewat CMS.
 
-## 1. Sinkronkan `development` dengan `main`
+## 1. Implementasi beranda 6 game terbaru + halaman daftar berpaginasi
 
-CMS commit langsung ke `main`, jadi `main` lebih maju dari `development` untuk file konten:
+Rencana lengkap dan sudah disetujui: **[10-beranda-terbaru-dan-pagination.md](./10-beranda-terbaru-dan-pagination.md)**.
 
-- `main` = `0a53b09` (CMS), `development` = `65775f7` (docs).
-- `content/games/stardew-valley.json` di `development` masih `genre: "Simulation"`, sementara live sudah `"Simulation RPG"`.
-- Tanpa sinkronisasi, dev server lokal menampilkan konten yang berbeda dari produksi.
+Ringkasnya: field opsional `postedAt` untuk urutan "terbaru", beranda hanya 6 kartu + text link "Lihat semua game", filter pindah ke halaman baru `#/games` dengan pagination 9 per halaman lewat query `?page=`.
 
-```bash
-git switch development
-git merge origin/main     # tidak konflik: development tidak menyentuh file konten
-```
-
-## 2. Konten game asli channel — dikerjakan dari CMS
+## 2. Konten game asli channel — dikerjakan dari CMS (milik pemilik)
 
 Input langsung lewat panel CMS, bukan edit JSON manual (Pages CMS sudah terbukti bisa commit → deploy). Per game isi: `title`, `description`, `genre`, `platforms`, `releaseYear`, `developer`, `downloadUrl`, `featured`, plus opsional `longDescription`, `highlights[]`, `channelVideos[]`.
 
@@ -29,10 +22,10 @@ Input langsung lewat panel CMS, bukan edit JSON manual (Pages CMS sudah terbukti
 
 ## 3. Sisa kecil
 
-- **Perbarui catatan genre di `.pages.yml`** — deskripsi field `genre` masih menyebut `Platformer, Metroidvania, Visual Novel, Simulation`, padahal sekarang ada `Simulation RPG`. Catatan basi ini menyesatkan editor CMS.
-- Pindahkan `genre` jadi `select` setelah daftar genre final (hindari salah ketik filter).
+- Pindahkan `genre` jadi `select` setelah daftar genre final (hindari salah ketik filter). Catatan genre di `.pages.yml` sudah disamakan (`Simulation RPG`), tapi masih perlu dirawat setiap kali genre baru muncul.
+- Saat mengimplementasi #1, tambahkan juga baris `postedAt` ke tabel field di [04-deploy.md](./04-deploy.md).
 - **#12 audit** `overscroll-behavior: contain` pada panel sticky — hanya kalau panel diberi konten ber-scroll (`GameDetailPage.tsx`).
-- **Test otomatis** (Vitest belum dipasang): minimal untuk `games.ts` (slug dari nama file, filter) dan `hash-route.ts` (parse/encode).
+- **Test otomatis** (Vitest belum dipasang): minimal untuk `games.ts` (slug dari nama file, filter), `pagination.ts` (clamp/paginate), dan `hash-route.ts` (parse/encode/hashHref).
 - **Branch protection** `main` (Settings → Branches): wajib PR + status check `build` sebelum merge. **Jangan aktifkan sebelum CMS dipindah ke alur PR** — branch protection akan memblokir commit langsung CMS ke `main`.
 - Hapus 4 game contoh (`content/games/*.json`) setelah konten asli siap, supaya katalog tidak menampilkan entri palsu.
 

@@ -9,6 +9,7 @@
 | Bahasa | TypeScript | 7.0.2 |
 | Styling | Tailwind CSS (Vite plugin) | 4.3.5 |
 | Lint | oxlint | 1.94.0 |
+| Test | Vitest + happy-dom | 5.1.2 |
 
 Tailwind v4 dipakai CSS-first: token desain didefinisikan lewat `@theme` di `src/index.css`, tanpa `tailwind.config.js`.
 

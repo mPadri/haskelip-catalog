@@ -30,6 +30,7 @@ Katalog game statis untuk channel **HasKelip**, di-deploy ke GitHub Pages.
 - Branch `development` untuk pengerjaan, `main` untuk rilis: **aktif** (lihat `08-alur-git.md`)
 - CMS: **Pages CMS** — aktif dan terverifikasi (edit uji live, commit `0a53b09`); lihat `04-deploy.md`
 - Beranda 6 game terbaru + halaman daftar `#/games` (filter + pagination): **selesai**
+- Test otomatis (Vitest): **selesai** — `games.ts`, `pagination.ts`, `hash-route.ts`
 - Tombol unduh di detail bisa lebih dari satu, label diisi dari CMS (`downloads[]`): **selesai**
 - Konten: **4 game contoh + entri dari CMS**; konten asli diisi lewat CMS
 - Catatan: CMS commit langsung ke `main`, jadi sinkronkan `main` → `development` sebelum mulai kerja

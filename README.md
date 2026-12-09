@@ -16,6 +16,7 @@ npm run build      # typecheck + build ke dist/
 npm run preview    # sajikan hasil build
 npm run typecheck  # cek tipe saja
 npm run lint       # oxlint
+npm test           # Vitest (unit test)
 ```
 
 ## Menambah game

@@ -30,6 +30,7 @@ npm run dev        # dev server (http://localhost:5173)
 npm run build      # typecheck + build produksi ke dist/
 npm run typecheck  # tsc -b saja
 npm run lint       # oxlint
+npm test           # Vitest (unit test)
 npm run preview    # sajikan hasil build (http://localhost:4173)
 ```
 

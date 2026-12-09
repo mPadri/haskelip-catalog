@@ -22,7 +22,6 @@ Input langsung lewat panel CMS, bukan edit JSON manual (Pages CMS sudah terbukti
 
 - Pindahkan `genre` jadi `select` setelah daftar genre final (hindari salah ketik filter). Catatan genre di `.pages.yml` sudah disamakan (`Simulation RPG`), tapi masih perlu dirawat setiap kali genre baru muncul.
 - **#12 audit** `overscroll-behavior: contain` pada panel sticky — hanya kalau panel diberi konten ber-scroll (`GameDetailPage.tsx`).
-- **Test otomatis** (Vitest belum dipasang): minimal untuk `games.ts` (slug dari nama file, filter), `pagination.ts` (clamp/paginate), dan `hash-route.ts` (parse/encode/hashHref).
 - **Branch protection** `main` (Settings → Branches): wajib PR + status check `build` sebelum merge. **Jangan aktifkan sebelum CMS dipindah ke alur PR** — branch protection akan memblokir commit langsung CMS ke `main`.
 - Hapus 4 game contoh (`content/games/*.json`) setelah konten asli siap, supaya katalog tidak menampilkan entri palsu.
 

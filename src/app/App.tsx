@@ -1,12 +1,14 @@
 import { useEffect, useRef } from 'react'
-import { GameCatalogPage } from '@/features/game-catalog/pages/GameCatalogPage'
 import { GameDetailPage } from '@/features/game-catalog/pages/GameDetailPage'
+import { GameListPage } from '@/features/game-catalog/pages/GameListPage'
+import { LatestGamesSection } from '@/features/game-catalog/pages/LatestGamesSection'
 import { useHashRoute } from '@/features/router/lib/hash-route'
 import { ChannelHero } from '@/features/site-shell/components/ChannelHero'
 import { SiteFooter } from '@/features/site-shell/components/SiteFooter'
 import { SiteHeader } from '@/features/site-shell/components/SiteHeader'
 
 const DETAIL_PREFIX = '/game/'
+const LIST_PATH = '/games'
 
 function skipToMain() {
   const main = document.getElementById('main')
@@ -16,23 +18,27 @@ function skipToMain() {
 }
 
 function App() {
-  const { path } = useHashRoute()
+  const { path, params } = useHashRoute()
   const slug = path.startsWith(DETAIL_PREFIX)
     ? decodeURIComponent(path.slice(DETAIL_PREFIX.length))
     : null
+  const page = params.get('page')
+  const isList = path === LIST_PATH
   const isFirstRender = useRef(true)
 
   useEffect(() => {
     window.scrollTo(0, 0)
     if (slug === null) {
-      document.title = 'HasKelip — Katalog Game'
+      document.title = isList
+        ? 'Semua Game — Katalog Game HasKelip'
+        : 'HasKelip — Katalog Game'
     }
     if (isFirstRender.current) {
       isFirstRender.current = false
       return
     }
     document.getElementById('main')?.focus()
-  }, [path, slug])
+  }, [path, page, slug, isList])
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -46,10 +52,12 @@ function App() {
       <SiteHeader />
       {slug ? (
         <GameDetailPage slug={slug} />
+      ) : isList ? (
+        <GameListPage />
       ) : (
         <>
           <ChannelHero />
-          <GameCatalogPage />
+          <LatestGamesSection />
         </>
       )}
       <SiteFooter />

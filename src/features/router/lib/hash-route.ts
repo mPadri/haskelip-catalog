@@ -44,6 +44,27 @@ export function gamePath(slug: string): string {
   return `#/game/${encodeURIComponent(slug)}`
 }
 
+export function gamesPath(): string {
+  return '#/games'
+}
+
+export function hashHref(
+  path: string,
+  current: URLSearchParams,
+  updates: Record<string, string | null>,
+): string {
+  const params = new URLSearchParams(current)
+  for (const [key, value] of Object.entries(updates)) {
+    if (value === null || value === '') {
+      params.delete(key)
+    } else {
+      params.set(key, value)
+    }
+  }
+  const query = params.toString()
+  return `#${path}${query ? `?${query}` : ''}`
+}
+
 export function homePath(): string {
   return '#/'
 }

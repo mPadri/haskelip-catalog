@@ -1,14 +1,22 @@
 import { useMemo } from 'react'
 import { FilterChip } from '@/features/game-catalog/components/FilterChip'
-import { GameCard } from '@/features/game-catalog/components/GameCard'
+import { GameGrid } from '@/features/game-catalog/components/GameGrid'
+import { Pagination } from '@/features/game-catalog/components/Pagination'
 import { games, genres, platforms } from '@/features/game-catalog/lib/games'
-import { setHashParams, useHashRoute } from '@/features/router/lib/hash-route'
+import { clampPage, paginate, totalPages } from '@/features/game-catalog/lib/pagination'
+import {
+  hashHref,
+  homePath,
+  setHashParams,
+  useHashRoute,
+} from '@/features/router/lib/hash-route'
 import { EmptyState } from '@/shared/components/EmptyState'
 
-export function GameCatalogPage() {
+export function GameListPage() {
   const { params } = useHashRoute()
   const genre = params.get('genre')
   const platform = params.get('platform')
+  const pageParam = params.get('page')
 
   const visibleGames = useMemo(
     () =>
@@ -20,7 +28,12 @@ export function GameCatalogPage() {
     [genre, platform],
   )
 
-  const isFiltered = genre !== null || platform !== null
+  const pages = totalPages(visibleGames.length)
+  const page = clampPage(pageParam === null ? null : Number(pageParam), pages)
+  const pageGames = paginate(visibleGames, page)
+
+  const hrefFor = (target: number) =>
+    hashHref('/games', params, { page: target === 1 ? null : String(target) })
 
   return (
     <main
@@ -28,15 +41,29 @@ export function GameCatalogPage() {
       tabIndex={-1}
       className="mx-auto w-full max-w-6xl px-4 pb-8 outline-none sm:px-6"
     >
-      <section aria-labelledby="catalog-heading" className="mt-12 flex flex-col gap-6">
+      <nav aria-label="Breadcrumb" className="pt-10">
+        <ol className="flex flex-wrap items-center gap-2 text-sm text-ink-muted">
+          <li>
+            <a className="hover:text-brand-strong" href={homePath()}>
+              Katalog
+            </a>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" className="text-ink">
+            Semua Game
+          </li>
+        </ol>
+      </nav>
+
+      <section aria-labelledby="games-heading" className="mt-6 flex flex-col gap-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="flex flex-col gap-1">
-            <h2
-              id="catalog-heading"
+            <h1
+              id="games-heading"
               className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl"
             >
-              Daftar Game
-            </h2>
+              Semua Game
+            </h1>
             <p className="text-sm text-ink-muted">
               Pilih genre atau platform buat mempersempit daftar.
             </p>
@@ -61,14 +88,14 @@ export function GameCatalogPage() {
             <FilterChip
               label="Semua"
               isActive={genre === null}
-              onSelect={() => setHashParams({ genre: null })}
+              onSelect={() => setHashParams({ genre: null, page: null })}
             />
             {genres.map((item) => (
               <FilterChip
                 key={item}
                 label={item}
                 isActive={genre === item}
-                onSelect={() => setHashParams({ genre: item })}
+                onSelect={() => setHashParams({ genre: item, page: null })}
               />
             ))}
           </div>
@@ -87,14 +114,14 @@ export function GameCatalogPage() {
             <FilterChip
               label="Semua"
               isActive={platform === null}
-              onSelect={() => setHashParams({ platform: null })}
+              onSelect={() => setHashParams({ platform: null, page: null })}
             />
             {platforms.map((item) => (
               <FilterChip
                 key={item}
                 label={item}
                 isActive={platform === item}
-                onSelect={() => setHashParams({ platform: item })}
+                onSelect={() => setHashParams({ platform: item, page: null })}
               />
             ))}
           </div>
@@ -103,22 +130,11 @@ export function GameCatalogPage() {
         {visibleGames.length === 0 ? (
           <EmptyState message="Belum ada game yang cocok dengan filter ini. Coba pilih kombinasi lain." />
         ) : (
-          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {visibleGames.map((game) => (
-              <li key={game.slug} className="flex">
-                <div className="flex w-full">
-                  <GameCard game={game} />
-                </div>
-              </li>
-            ))}
-          </ul>
+          <>
+            <GameGrid games={pageGames} />
+            {pages > 1 ? <Pagination page={page} pages={pages} hrefFor={hrefFor} /> : null}
+          </>
         )}
-
-        {isFiltered ? (
-          <p className="text-sm text-ink-muted">
-            Filter aktif: {genre ?? 'semua genre'} · {platform ?? 'semua platform'}
-          </p>
-        ) : null}
       </section>
     </main>
   )

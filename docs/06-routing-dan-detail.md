@@ -20,7 +20,9 @@ Kalau nanti pindah ke hosting yang mendukung rewrite (Netlify/Vercel/Cloudflare 
 
 | URL | Halaman |
 | --- | --- |
-| `/` atau `/#/` | Katalog (hero + daftar game) |
+| `/` atau `/#/` | Beranda (hero + 6 game terbaru) |
+| `/#/games` | Daftar semua game (filter + pagination) |
+| `/#/games?genre=…&platform=…&page=…` | Daftar terfilter / halaman tertentu |
 | `/#/game/<slug>` | Detail game |
 | `/#/game/<slug-tidak-ada>` | Halaman "Game tidak ditemukan" |
 
@@ -28,20 +30,22 @@ Kalau nanti pindah ke hosting yang mendukung rewrite (Netlify/Vercel/Cloudflare 
 
 `src/features/router/lib/hash-route.ts` — sekitar 30 baris:
 
-- `useHashRoute()` → mengembalikan path dari `location.hash`, ikut berubah saat event `hashchange`.
+- `useHashRoute()` → mengembalikan path + `params` (query string) dari `location.hash`, ikut berubah saat event `hashchange`.
 - `gamePath(slug)` → `#/game/<slug>`
+- `gamesPath()` → `#/games`
 - `homePath()` → `#/`
+- `hashHref(path, params, updates)` → href yang mempertahankan query string (dipakai pagination agar filter tidak hilang)
 
-`src/app/App.tsx` membaca path, memotong prefix `/game/`, lalu merender `GameDetailPage` atau `GameCatalogPage`. Efek sampingnya:
+`src/app/App.tsx` membaca path dan memotong prefix `/game/`. Urutan render: `path` berawalan `/game/` → `GameDetailPage`; `path === '/games'` → `GameListPage`; selain itu → hero + `LatestGamesSection`. Detail mengatur judulnya sendiri. Efek sampingnya:
 
-- `window.scrollTo(0, 0)` setiap path berubah.
-- `document.title` direset ke judul katalog saat kembali ke beranda (detail mengatur judulnya sendiri).
+- `window.scrollTo(0, 0)` saat `path` **atau** `page` berubah — pindah halaman daftar scroll ke atas, ganti filter tidak.
+- `document.title`: beranda `HasKelip — Katalog Game`; `#/games` → `Semua Game — Katalog Game HasKelip`.
 
 ## Detail kartu → halaman
 
 Kartu memakai **stretched link**: anchor di dalam `<h3>` direntangkan dengan pseudo-element `after:absolute after:inset-0`, sehingga seluruh area kartu bisa diklik.
 
-- Tombol **Unduh** diberi `relative z-10` agar tetap bisa diklik dan membuka tab baru.
+- Tombol unduh ada di halaman detail (bisa lebih dari satu), bukan di kartu; seluruh kartu menuju detail.
 - Anchor tetap berupa `<a href>` sungguhan → Cmd/Ctrl+click, middle-click, dan menu "open in new tab" berfungsi.
 - Fokus keyboard menampilkan ring di seluruh kartu lewat `has-[:focus-visible]:ring-*`.
 

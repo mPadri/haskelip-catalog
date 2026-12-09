@@ -41,8 +41,8 @@ Penyesuaian tampilan yang dilakukan:
 
 - Header sticky dengan blur, berisi logo gamepad + nama channel, tautan YouTube/Instagram/TikTok, dan tombol **Channel**.
 - Hero baru menjelaskan isi channel: *clip momen, first impression game, gameplay live*, plus CTA **Kunjungi YouTube** dan **Tonton Live**.
-- Filter dipindah ke panel tersendiri dengan label Genre/Platform yang jelas.
-- Kartu game: judul 2 baris (`line-clamp-2`), metadata sebagai chip (`ul`), tombol Unduh cyan penuh.
+- Filter dipindah ke halaman daftar (`#/games`) dengan panel label Genre/Platform yang jelas.
+- Kartu game: judul 2 baris (`line-clamp-2`), metadata sebagai chip (`ul`). Tombol unduh ada di halaman detail dan bisa lebih dari satu.
 - Footer berisi identitas channel + ikon sosial dengan `aria-label`.
 - Favicon diganti ikon gamepad cyan di atas latar gelap.
 - Semua tautan sosial dipusatkan di `src/features/site-shell/lib/links.ts`.
@@ -58,9 +58,11 @@ website/
 │   ├── app/App.tsx            # komposisi aplikasi
 │   ├── features/
 │   │   ├── game-catalog/
-│   │   │   ├── components/    # GameCard, FilterChip
-│   │   │   ├── lib/games.ts   # loader import.meta.glob + tipe
-│   │   │   └── pages/         # GameCatalogPage
+│   │   │   ├── components/    # GameCard, GameGrid, FilterChip, Pagination
+│   │   │   ├── lib/
+│   │   │   │   ├── games.ts       # loader import.meta.glob + tipe + urutan postedAt
+│   │   │   │   └── pagination.ts  # PAGE_SIZE, totalPages, clampPage, paginate
+│   │   │   └── pages/         # LatestGamesSection, GameListPage, GameDetailPage
 │   │   └── site-shell/
 │   │       ├── components/    # SiteHeader, ChannelHero, SiteFooter
 │   │       └── lib/links.ts   # identitas & tautan channel
@@ -86,12 +88,14 @@ Aturan yang dipegang:
 content/games/*.json
         │  import.meta.glob (eager, saat build)
         ▼
-src/features/game-catalog/lib/games.ts  →  Game[], genres, platforms
+src/features/game-catalog/lib/games.ts  →  Game[], gamesByPostedAt, genres, platforms
         ▼
-GameCatalogPage (useState + useMemo untuk filter)
+beranda: LatestGamesSection (6 terbaru)   #/games: GameListPage (filter + pagination)
         ▼
-GameCard (link unduhan eksternal)
+GameGrid → GameCard (link ke detail)
 ```
+
+Halaman daftar memakai helper murni `pagination.ts` (`filter → totalPages → clampPage → paginate`), dan filter/pagination disimpan di query string hash.
 
 Semua data ikut ter-bundle ke JS saat build. Tidak ada fetch runtime, jadi situs tetap jalan penuh tanpa backend.
 
@@ -103,5 +107,7 @@ Semua data ikut ter-bundle ke JS saat build. Tidak ada fetch runtime, jadi situs
 | Data JSON per game, bukan satu array besar | Enak diedit lewat CMS, diff Git rapi, dan siap dipakai Decap/Sveltia tanpa ubah komponen. |
 | `import.meta.glob` eager | Tidak perlu fetch, tidak ada loading state, hasil build deterministik. |
 | `base: './'` di Vite | Aman untuk GitHub Pages project site (`/nama-repo/`) maupun custom domain. |
-| Tanpa router | Katalog satu halaman; filter masih lokal. Router/URL state masuk rencana berikutnya. |
-| Tanpa library state | Filter hanya dua nilai lokal; `useState` sudah cukup. |
+| Hash routing buatan sendiri | GitHub Pages statis; `useHashRoute` cukup tanpa dependency router. Query string dipakai untuk filter dan `?page=`. |
+| Beranda 6 kartu + halaman `#/games` | Beranda ringkas (6 terbaru via `postedAt`); daftar lengkap + filter + pagination pindah ke halaman sendiri. |
+| Pagination 9 per halaman | 3×3 cocok dengan `lg:grid-cols-3`; helper murni tanpa React agar mudah diuji. |
+| State filter & pagination di URL | Bisa di-bookmark/dibagikan, tombol back/forward berfungsi, tanpa library state. |

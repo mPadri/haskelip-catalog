@@ -4,6 +4,7 @@ type GameData = {
   genre: string
   platforms: string[]
   releaseYear: number
+  postedAt?: string // format YYYY-MM-DD
   developer: string
   downloads: Array<{ label: string; url: string }>
   featured: boolean
@@ -24,6 +25,21 @@ export const games: Game[] = Object.entries(modules)
     slug: fileNameWithoutExtension(path),
   }))
   .sort((a, b) => a.title.localeCompare(b.title, 'id'))
+
+function postedTime(game: Game): number | null {
+  if (!game.postedAt) return null
+  const time = Date.parse(game.postedAt)
+  return Number.isNaN(time) ? null : time
+}
+
+export const gamesByPostedAt: Game[] = [...games].sort((a, b) => {
+  const aTime = postedTime(a)
+  const bTime = postedTime(b)
+  if (aTime === null && bTime === null) return a.title.localeCompare(b.title, 'id')
+  if (aTime === null) return 1
+  if (bTime === null) return -1
+  return bTime - aTime
+})
 
 export const genres: string[] = [...new Set(games.map((game) => game.genre))].sort(
   (a, b) => a.localeCompare(b, 'id'),

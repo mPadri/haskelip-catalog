@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react'
-import { GameCard } from '@/features/game-catalog/components/GameCard'
+import { GameGrid } from '@/features/game-catalog/components/GameGrid'
 import { games, getGameBySlug } from '@/features/game-catalog/lib/games'
 import { homePath } from '@/features/router/lib/hash-route'
 
@@ -232,15 +232,7 @@ export function GameDetailPage({ slug }: { slug: string }) {
           <h2 id="related-heading" className="text-2xl font-extrabold tracking-tight text-ink">
             Game lain dengan genre sama
           </h2>
-          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((item) => (
-              <li key={item.slug} className="flex">
-                <div className="flex w-full">
-                  <GameCard game={item} />
-                </div>
-              </li>
-            ))}
-          </ul>
+          <GameGrid games={related} />
         </section>
       ) : null}
     </main>

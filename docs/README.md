@@ -15,7 +15,7 @@ Katalog game statis untuk channel **HasKelip**, di-deploy ke GitHub Pages.
 | [07-audit-ui.md](./07-audit-ui.md) | Hasil audit Web Interface Guidelines (12 temuan, 11 diperbaiki) |
 | [08-alur-git.md](./08-alur-git.md) | Alur branch: kerja di `development`, rilis dari `main` |
 | [09-rencana-selanjutnya.md](./09-rencana-selanjutnya.md) | Backlog / rencana sesi berikutnya |
-| [10-beranda-terbaru-dan-pagination.md](./10-beranda-terbaru-dan-pagination.md) | Rencana beranda 6 game terbaru + halaman daftar berpaginasi (belum dikerjakan) |
+| [10-beranda-terbaru-dan-pagination.md](./10-beranda-terbaru-dan-pagination.md) | Rencana beranda 6 game terbaru + halaman daftar berpaginasi (sudah dikerjakan) |
 
 ## Status singkat
 
@@ -29,7 +29,9 @@ Katalog game statis untuk channel **HasKelip**, di-deploy ke GitHub Pages.
 - Deploy GitHub Pages: **selesai** → https://mpadri.github.io/haskelip-catalog/
 - Branch `development` untuk pengerjaan, `main` untuk rilis: **aktif** (lihat `08-alur-git.md`)
 - CMS: **Pages CMS** — aktif dan terverifikasi (edit uji live, commit `0a53b09`); lihat `04-deploy.md`
-- Konten: **4 game contoh**, belum diganti konten asli channel
-- Catatan: `main` lebih maju dari `development` (commit CMS) — perlu `git merge origin/main` di `development`
+- Beranda 6 game terbaru + halaman daftar `#/games` (filter + pagination): **selesai**
+- Tombol unduh di detail bisa lebih dari satu, label diisi dari CMS (`downloads[]`): **selesai**
+- Konten: **4 game contoh + entri dari CMS**; konten asli diisi lewat CMS
+- Catatan: CMS commit langsung ke `main`, jadi sinkronkan `main` → `development` sebelum mulai kerja
 
 Screenshot: [katalog desktop](./screenshot-katalog.png) · [katalog mobile](./screenshot-katalog-mobile.png) · [detail desktop](./screenshot-detail.png) · [detail mobile](./screenshot-detail-mobile.png)

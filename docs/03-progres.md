@@ -4,6 +4,42 @@ Catatan kronologis. Entri terbaru di atas.
 
 ---
 
+## 2026-12-09 — Beranda 6 terbaru + halaman daftar berpaginasi
+
+**Selesai** implementasi rencana `10-beranda-terbaru-dan-pagination.md`.
+
+**Kode**
+
+- `games.ts`: field opsional `postedAt`, helper `postedTime`, dan array turunan `gamesByPostedAt` (terbaru dulu; kosong paling bawah).
+- `lib/pagination.ts` baru: `PAGE_SIZE = 9`, `totalPages`, `clampPage`, `paginate`.
+- `hash-route.ts`: `gamesPath()`, `hashHref(path, params, updates)` (pertahankan filter).
+- Komponen baru `GameGrid` (menghapus markup grid terduplikasi di detail) dan `Pagination` (`<nav>`, `aria-current="page"`, tombol nonaktif `<span aria-disabled>`).
+- `GameCatalogPage` → `LatestGamesSection`: heading "Game terbaru", 6 kartu, "Menampilkan X dari Y game" + link "Lihat semua game".
+- `GameListPage` baru (`#/games`): breadcrumb, `h1` "Semua Game", filter pindah ke sini (setiap pilih mereset `page`), pagination 9/halaman.
+- `App.tsx`: route `/games`, judul dokumen, dependency efek `[path, page, slug, isList]`.
+- `.pages.yml`: field `postedAt` (date `yyyy-MM-dd`) + masuk `view.fields`.
+
+**Verifikasi** (7 file dummy `postedAt` sementara, lalu dihapus; 12 game total)
+
+| Uji | Hasil |
+| --- | --- |
+| `npm run build` / `npm run lint` | lolos, 0 error / 0 warning |
+| Beranda | tepat 6 kartu, urut `postedAt` terbaru (Test 7→2), link `#/games`, "Menampilkan 6 dari 12 game" |
+| Halaman `#/games` | `h1` "Semua Game", 9 kartu, 12 game |
+| Pagination | 2 halaman; halaman 1 URL bersih, "2"/"Berikutnya" → `?page=2`, halaman 2 = 3 kartu |
+| `?page=99` | clamp ke halaman terakhir (2), tidak error |
+| Filter dari halaman 2 | URL jadi `?genre=Platformer` (page hilang), chip aktif |
+| Filter + page | `?genre=Platformer&page=2` membawa filter (8 hasil, clamp 1 halaman) |
+| Scroll | pindah halaman → atas (0); ganti filter → tetap (500) |
+| Detail | "Game lain dengan genre sama" tetap 3 kartu |
+| 375px | `scrollWidth === innerWidth` (beranda & daftar) |
+| Fokus | pindah halaman → fokus ke `#main` |
+| Judul dokumen | beranda / daftar benar |
+
+**Dokumentasi** disinkronkan: `02-arsitektur.md`, `04-deploy.md`, `06-routing-dan-detail.md`, `09-rencana-selanjutnya.md`, `docs/README.md`.
+
+---
+
 ## 2026-12-09 — Tombol unduh ganda dengan label dari CMS
 
 **Perubahan skema**: `downloadUrl: string` diganti `downloads: Array<{ label, url }>`.

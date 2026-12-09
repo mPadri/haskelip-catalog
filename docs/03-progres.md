@@ -4,14 +4,45 @@ Catatan kronologis. Entri terbaru di atas.
 
 ---
 
-## 2026-12-09 — Penyesuaian teks footer (belum di-commit)
+## 2026-12-09 — Ringkasan sesi
 
-Perubahan di working tree `src/features/site-shell/components/SiteFooter.tsx`:
+Semua pekerjaan hari ini sudah di-commit, di-merge ke `main`, dan live. `main` = `development` = `42f3246`.
+
+| Fitur / perbaikan | Commit |
+| --- | --- |
+| Tombol unduh ganda, label diisi dari CMS (`downloads[]`) | `85c2b6e` |
+| Beranda 6 game terbaru + halaman `#/games` berpaginasi | `d60013d` |
+| Vitest + 24 unit test (`games`, `pagination`, `hash-route`) | `dfbeaa2` |
+| Teks footer diperbarui | `3f611c3` |
+| Deskripsi panjang detail menghormati baris baru | `e2b6ba3` |
+| Konten: Fatal Frame Collection + update Bully (via CMS) | `e477ab2` dkk |
+
+Verifikasi akhir: 24 test lolos, `npm run build` lolos, `npm run lint` 0 warning / 0 error.
+
+**Berikutnya** (detail di [09-rencana-selanjutnya.md](./09-rencana-selanjutnya.md)): isi konten asli lewat CMS (#2); sisa kecil — `genre` jadi `select`, audit `overscroll`, hapus game contoh, branch protection; opsional — cover game, custom domain, analytics, halaman video channel.
+
+---
+
+## 2026-12-09 — Deskripsi panjang detail menghormati baris baru
+
+**Masalah**: deskripsi panjang Fatal Frame yang diinput dengan Enter di CMS tampil jadi satu paragraf.
+
+**Diagnosis**: newline benar-benar tersimpan di JSON `longDescription`, tetapi dirender dalam satu `<p>` sehingga di-collapse HTML. **Bukan bug Pages CMS.**
+
+**Perbaikan**: tambah `whitespace-pre-line` pada paragraf "Tentang game ini" di `GameDetailPage.tsx`. Commit `e2b6ba3`, merge ke `main` `42f3246`; live (CSS memuat rule `whitespace-pre-line`).
+
+Catatan: beberapa baris konten mengandung karakter U+200E (left-to-right mark) tak terlihat — berasal dari input CMS, bukan rendering; hapus di CMS bila tidak diinginkan.
+
+---
+
+## 2026-12-09 — Penyesuaian teks footer
+
+Perubahan `SiteFooter.tsx`:
 
 - Deskripsi footer jadi: "First impression game terbaru, gameplay, tutorial dan informasi game terbaru."
 - Catatan bawah: kalimat "Semua tautan unduhan mengarah ke toko resmi masing-masing penerbit." dihapus; tinggal "Situs ini tidak menghosting berkas game apa pun."
 
-Status: **belum di-commit**.
+Commit `3f611c3`, merge ke `main` `23c1c89`, live.
 
 ---
 

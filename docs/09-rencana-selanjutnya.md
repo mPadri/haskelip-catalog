@@ -2,13 +2,11 @@
 
 Catatan untuk sesi berikutnya. Urutan = prioritas yang disarankan.
 
-Status per 2026-12-08 (akhir sesi): **Pages CMS sudah aktif dan terverifikasi** (connect ke `main`, edit uji `0a53b09` live). `development` sudah disinkronkan dengan `main` (merge `9b785fe`). Konten game asli **diisi sendiri oleh pemilik** lewat CMS.
+Status per 2026-12-09: **Beranda 6 terbaru + halaman daftar berpaginasi sudah selesai** (lihat `03-progres.md`). Pages CMS aktif; konten game asli **diisi sendiri oleh pemilik** lewat CMS.
 
-## 1. Implementasi beranda 6 game terbaru + halaman daftar berpaginasi
+## 1. ~~Implementasi beranda 6 game terbaru + halaman daftar berpaginasi~~ — selesai
 
-Rencana lengkap dan sudah disetujui: **[10-beranda-terbaru-dan-pagination.md](./10-beranda-terbaru-dan-pagination.md)**.
-
-Ringkasnya: field opsional `postedAt` untuk urutan "terbaru", beranda hanya 6 kartu + text link "Lihat semua game", filter pindah ke halaman baru `#/games` dengan pagination 9 per halaman lewat query `?page=`.
+Sudah dikerjakan: field `postedAt`, beranda 6 kartu terbaru + link "Lihat semua game", halaman `#/games` dengan filter + pagination 9 per halaman (`?page=`), komponen `GameGrid`/`Pagination`, dan `gamesByPostedAt`. Rencana aslinya di [10-beranda-terbaru-dan-pagination.md](./10-beranda-terbaru-dan-pagination.md).
 
 ## 2. Konten game asli channel — dikerjakan dari CMS (milik pemilik)
 
@@ -23,7 +21,6 @@ Input langsung lewat panel CMS, bukan edit JSON manual (Pages CMS sudah terbukti
 ## 3. Sisa kecil
 
 - Pindahkan `genre` jadi `select` setelah daftar genre final (hindari salah ketik filter). Catatan genre di `.pages.yml` sudah disamakan (`Simulation RPG`), tapi masih perlu dirawat setiap kali genre baru muncul.
-- Saat mengimplementasi #1, tambahkan juga baris `postedAt` ke tabel field di [04-deploy.md](./04-deploy.md).
 - **#12 audit** `overscroll-behavior: contain` pada panel sticky — hanya kalau panel diberi konten ber-scroll (`GameDetailPage.tsx`).
 - **Test otomatis** (Vitest belum dipasang): minimal untuk `games.ts` (slug dari nama file, filter), `pagination.ts` (clamp/paginate), dan `hash-route.ts` (parse/encode/hashHref).
 - **Branch protection** `main` (Settings → Branches): wajib PR + status check `build` sebelum merge. **Jangan aktifkan sebelum CMS dipindah ke alur PR** — branch protection akan memblokir commit langsung CMS ke `main`.

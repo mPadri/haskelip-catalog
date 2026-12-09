@@ -5,7 +5,7 @@ content:
     path: content/games
     filename: '{primary}.json'
     view:
-      fields: [title, genre, releaseYear, featured]
+      fields: [title, genre, releaseYear, postedAt, featured]
       primary: title
       sort: [title, genre, releaseYear]
       search: [title, developer, genre]
@@ -48,6 +48,12 @@ content:
         options:
           min: 1970
           max: 2100
+      - name: postedAt
+        label: Tanggal postingan
+        type: date
+        description: Dasar urutan "game terbaru" di beranda. Kosong = dianggap paling lama.
+        options:
+          format: yyyy-MM-dd
       - name: developer
         label: Developer
         type: string

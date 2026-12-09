@@ -72,6 +72,7 @@ Koleksi `games` di `.pages.yml`:
 | `genre` | string | Bebas, dengan catatan genre yang sudah dipakai |
 | `platforms` | select (multiple) | `PC`, `Switch`, `PlayStation`, `Xbox`, `Mobile` |
 | `releaseYear` | number | 1970–2100 |
+| `postedAt` | date | `YYYY-MM-DD`; dasar urutan "game terbaru" di beranda. Kosong = dianggap paling lama |
 | `developer` | string | |
 | `downloads` | object (list) | Minimal 1; tiap item `label` (teks tombol) + `url` (wajib `http(s)://`) |
 | `featured` | boolean | Badge "Unggulan" |

@@ -4,6 +4,20 @@ Catatan kronologis. Entri terbaru di atas.
 
 ---
 
+## 2026-12-09 — Test otomatis dengan Vitest
+
+**Selesai** menyiapkan Vitest 5.1.2 + happy-dom dan unit test untuk logika inti.
+
+- Dev dependency: `vitest`, `happy-dom`; script `test` (run) dan `test:watch`.
+- `vitest.config.ts`: alias `@/`, environment `node`; file yang butuh DOM override lewat `// @vitest-environment happy-dom`.
+- `lib/pagination.test.ts` (9 test): `PAGE_SIZE`, `totalPages`, `clampPage` (null/NaN/Infinity, batas, pecahan), `paginate`.
+- `lib/games.test.ts` (7 test): slug dari nama file JSON, slug unik, urut judul, genres/platforms turunan, `getGameBySlug`, dan `gamesByPostedAt` (himpunan sama, tanggal menurun, tanpa tanggal di akhir).
+- `router/lib/hash-route.test.ts` (8 test): `gamePath` encode, `gamesPath`/`homePath`, `hashHref` (set/hapus/tidak memutasi), `setHashParams` via happy-dom.
+
+**Verifikasi**: `npm test` → 3 file, 24 test lolos. `npm run build` lolos (tsc + vite), `npm run lint` 0 warning / 0 error.
+
+---
+
 ## 2026-12-09 — Beranda 6 terbaru + halaman daftar berpaginasi
 
 **Selesai** implementasi rencana `10-beranda-terbaru-dan-pagination.md`.

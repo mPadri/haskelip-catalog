@@ -1,7 +1,7 @@
 {
   "title": "Fatal Frame Collection",
   "description": "Fatal Frame (known as Zero in Japan and Project Zero in Europe) is a long‑running horror franchise inspired by Japanese folklore and spiritual experiences. Players explore haunted locations—often mansions or shrines—while confronting hostile spirits using the Camera Obscura. The series is noted for ",
-  "genre": "Adventure, Horror",
+  "genre": "Adventure Horror",
   "platforms": [
     "PC",
     "PlayStation",
@@ -25,8 +25,8 @@
       "url": "https://buzzheavier.com/u9ocid47zde1?fbclid=IwY2xjawWAOT1leHRuA2FlbQIxMQBwZG9mBHNydGMGYXBwX2lkDzQwOTk2MjYyMzA4NTYwOQABH6gJoWqVJS16fqnvIQqNQo-0dhxDEnoNc_0MVVkIosRUPglaz8IMNHz9GFet_aem_SxO-thVDKPMTSLKfdwxeHg"
     }
   ],
-  "featured": false,
-  "longDescription": "Tutorial \n‎- Comot semua bahan\n‎- Install dan buka apk \n‎- Ke ZARCHIVER lagi pergi ke emulated/0 cari folder FF-Collection klik dan masukkan iso sesuaikan folder dan isonya\n‎- Selesai ",
+  "featured": true,
+  "longDescription": "Tutorial \n\n- Comot semua bahan\n‎\n- Install dan buka apk \n‎\n- Ke ZARCHIVER lagi pergi ke emulated/0 cari folder FF-Collection klik dan masukkan iso sesuaikan folder dan isonya\n\n‎- Selesai ",
   "channelVideos": [
     {
       "title": " Test Main Game Mobile Port Fatal Frame 1 & 2 Lancar di Android",

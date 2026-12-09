@@ -1,0 +1,36 @@
+{
+  "title": "Fatal Frame Collection",
+  "description": "Fatal Frame (known as Zero in Japan and Project Zero in Europe) is a long‑running horror franchise inspired by Japanese folklore and spiritual experiences. Players explore haunted locations—often mansions or shrines—while confronting hostile spirits using the Camera Obscura. The series is noted for ",
+  "genre": "Adventure, Horror",
+  "platforms": [
+    "PC",
+    "PlayStation",
+    "Xbox",
+    "Mobile"
+  ],
+  "releaseYear": 2001,
+  "postedAt": "2026-12-09",
+  "developer": "Koei Tecmo",
+  "downloads": [
+    {
+      "label": "APK",
+      "url": "https://github.com/PotatoRecomp/Fatal-Frame-Collection-Android/releases"
+    },
+    {
+      "label": "Fatal Frame 1",
+      "url": "https://buzzheavier.com/pmlpvkijoi53?fbclid=IwY2xjawWAORFleHRuA2FlbQIxMQBwZG9mBHNydGMGYXBwX2lkDzQwOTk2MjYyMzA4NTYwOQABH82Lig_kTcm849V1cuAD6Xq9JbZOfRQZEt5AZslY242PL48L8k8tQ2grnTIg_aem_0RzxOwHEzvCIXPEkXzzWyQ"
+    },
+    {
+      "label": "Fatal Frame 2",
+      "url": "https://buzzheavier.com/u9ocid47zde1?fbclid=IwY2xjawWAOT1leHRuA2FlbQIxMQBwZG9mBHNydGMGYXBwX2lkDzQwOTk2MjYyMzA4NTYwOQABH6gJoWqVJS16fqnvIQqNQo-0dhxDEnoNc_0MVVkIosRUPglaz8IMNHz9GFet_aem_SxO-thVDKPMTSLKfdwxeHg"
+    }
+  ],
+  "featured": false,
+  "longDescription": "Tutorial \n‎- Comot semua bahan\n‎- Install dan buka apk \n‎- Ke ZARCHIVER lagi pergi ke emulated/0 cari folder FF-Collection klik dan masukkan iso sesuaikan folder dan isonya\n‎- Selesai ",
+  "channelVideos": [
+    {
+      "title": " Test Main Game Mobile Port Fatal Frame 1 & 2 Lancar di Android",
+      "url": "https://www.youtube.com/watch?v=Fpq99hcrkc8&t=322s"
+    }
+  ]
+}

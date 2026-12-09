@@ -4,6 +4,17 @@ Catatan kronologis. Entri terbaru di atas.
 
 ---
 
+## 2026-12-09 — Penyesuaian teks footer (belum di-commit)
+
+Perubahan di working tree `src/features/site-shell/components/SiteFooter.tsx`:
+
+- Deskripsi footer jadi: "First impression game terbaru, gameplay, tutorial dan informasi game terbaru."
+- Catatan bawah: kalimat "Semua tautan unduhan mengarah ke toko resmi masing-masing penerbit." dihapus; tinggal "Situs ini tidak menghosting berkas game apa pun."
+
+Status: **belum di-commit**.
+
+---
+
 ## 2026-12-09 — Test otomatis dengan Vitest
 
 **Selesai** menyiapkan Vitest 5.1.2 + happy-dom dan unit test untuk logika inti.

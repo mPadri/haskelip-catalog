@@ -5,7 +5,9 @@
   "platforms": ["PC", "PlayStation", "Xbox"],
   "releaseYear": 2017,
   "developer": "Team Salvato",
-  "downloadUrl": "https://teamsalvato.itch.io/ddlc",
+  "downloads": [
+    { "label": "itch.io", "url": "https://teamsalvato.itch.io/ddlc" }
+  ],
   "featured": false,
   "longDescription": "DDLC sengaja memakai semua klise visual novel sekolah: klub sastra, empat karakter perempuan, puisi, dan suasana manis. Setengah jam pertama terasa seperti dating sim biasa. Setelah itu lapisan permainannya mulai terbuka, dan game ini memakai mediumnya sendiri sebagai bagian dari cerita. Kontennya berat — ada tema kesehatan mental dan gangguan psikologis — jadi baca peringatannya dulu.",
   "highlights": [

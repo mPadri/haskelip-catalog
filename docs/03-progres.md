@@ -4,6 +4,110 @@ Catatan kronologis. Entri terbaru di atas.
 
 ---
 
+## 2026-12-09 — Tombol unduh ganda dengan label dari CMS
+
+**Perubahan skema**: `downloadUrl: string` diganti `downloads: Array<{ label, url }>`.
+
+- Halaman detail kini merender **satu tombol per entri** di panel Ringkasan, dengan teks tombol = `label` (diisi dari CMS), bukan hardcode "Unduh".
+- `.pages.yml`: field `downloadUrl` diganti objek-list `downloads` (`label` + `url`, `list.min: 1`, pola sama seperti `channelVideos`).
+- `games.ts`: tipe `downloads`; `GameDetailPage.tsx`: `.map()` tombol, `aria-label` = `${label} — membuka tab baru`.
+- 4 JSON contoh dimigrasi (label "Steam"/"itch.io").
+- Docs: `01-setup.md` (contoh JSON + catatan), `04-deploy.md` (tabel field), `09-rencana-selanjutnya.md`.
+
+**Verifikasi**: `npm run build` lolos, `npm run lint` 0 error (17 file). Di browser `#/game/celeste` dua tombol tampil rapi saat diuji dengan tautan kedua sementara (lalu dikembalikan), label custom benar.
+
+---
+
+
+## 2026-12-08 — Rencana beranda 6 terbaru + halaman daftar berpaginasi
+
+**Tidak ada perubahan kode.** Permintaan dicatat sebagai rencana untuk sesi berikutnya: **[10-beranda-terbaru-dan-pagination.md](./10-beranda-terbaru-dan-pagination.md)**.
+
+Isi permintaan:
+
+1. Beranda maksimal **6 kartu**, diurutkan dari **tanggal postingan terbaru**.
+2. **Text link** di bawah grid beranda menuju halaman baru berisi semua game, dengan **pagination**.
+
+Keputusan yang disepakati: dasar urutan = tanggal postingan (field baru `postedAt`), game tanpa tanggal ditaruh paling bawah, filter genre/platform dipindah dari beranda ke halaman daftar, 9 game per halaman (3×3), text link di bawah grid.
+
+Temuan saat membaca kode (masuk ke rencana):
+
+- Markup grid kartu **terduplikasi** di `GameCatalogPage.tsx` dan `GameDetailPage.tsx` → dipecah jadi komponen `GameGrid`.
+- Efek scroll-to-top di `App.tsx` bergantung pada `[path, slug]`, sehingga pindah halaman lewat `?page=` tidak akan scroll ke atas → perlu tambah `page` ke dependency.
+- `useHashRoute()` sudah mem-parse query string, jadi pagination bisa dibuat tanpa dependency baru.
+
+**Berikutnya**: implementasi sesuai rencana di sesi selanjutnya. Konten game asli diisi sendiri oleh pemilik lewat CMS.
+
+---
+
+## 2026-12-08 — Pages CMS aktif dan terverifikasi
+
+**Status: aktivasi selesai.** Repo ter-connect di dashboard Pages CMS ke branch `main`, panel **Game** terbaca, dan satu edit uji berhasil sampai ke produksi.
+
+**Bukti uji end-to-end**
+
+| Tahap | Hasil |
+| --- | --- |
+| Connect repository | `mPadri/haskelip-catalog`, branch `main` |
+| Panel Game | 4 entri contoh terbaca |
+| Edit uji | `genre` Stardew Valley: `Simulation` → `Simulation RPG` |
+| Commit CMS | `0a53b09` "Update content/games/stardew-valley.json (via Pages CMS)" di `main` |
+| Workflow | run `48036403408` — `completed` / `success` |
+| Live | HTTP 200, bundle `assets/index-6yGqG7Wc.js` memuat `Simulation RPG`, string `"Simulation"` lama sudah tidak ada |
+
+**Catatan dari edit uji**
+
+- Pages CMS menulis JSON dengan format berbeda: array `platforms` dipecah ke banyak baris dan file tidak lagi diakhiri newline. Aman untuk loader, tapi diff jadi lebih besar dari isi perubahan sebenarnya.
+- Genre `Simulation RPG` adalah genre baru, jadi filter katalog sekarang punya kategori tambahan. Daftar genre di deskripsi field `genre` pada `.pages.yml` (`Platformer, Metroidvania, Visual Novel, Simulation`) sudah tidak akurat.
+
+**Divergensi branch setelah CMS aktif**
+
+CMS commit langsung ke `main`, sehingga `main` (`0a53b09`) lebih maju dari `development` (`65775f7`) untuk file konten. File `content/games/stardew-valley.json` di lokal `development` masih `"Simulation"`, jadi dev server lokal tidak menampilkan perubahan CMS.
+
+- `git merge-base` = `453116d`.
+- `main` punya: merge `54d9e58` + CMS `0a53b09`.
+- `development` punya: 3 commit docs (`b0881ea`, `de8c97b`, `65775f7`).
+
+Aman saat nanti merge `development` → `main`: `development` tidak pernah menyentuh `stardew-valley.json` sejak `453116d`, jadi merge memakai versi CMS tanpa konflik. Tapi selama celah ini terbuka, **konten di lokal berbeda dari live** — perlu `merge main` ke `development` supaya dev server mencerminkan kondisi produksi.
+
+**Berikutnya**
+
+1. Sinkronkan `development` dengan `main` (isi konten CMS + merge commit rilis).
+2. Perbarui catatan genre di `.pages.yml` agar tidak menyesatkan editor.
+3. Isi konten game asli dari panel CMS.
+
+---
+
+## 2026-12-07 — Sesi ditutup: backlog diperbarui
+
+Backlog di [09-rencana-selanjutnya.md](./09-rencana-selanjutnya.md) ditulis ulang sesuai kondisi akhir sesi:
+
+- `main` live dengan `.pages.yml`; tidak ada pekerjaan kode yang menggantung.
+- Prioritas #1 tetap aktivasi Pages CMS (manual, di browser), #2 isi konten asli dari CMS.
+- Ditambahkan bagian **Perangkap yang sudah ditemukan**: jangan edit konten JSON dengan `Get-Content`/`Set-Content` PowerShell 5.1 (merusak UTF-8), jangan tambah `slug` manual, dan heredoc tidak jalan di PowerShell.
+- Ditambahkan catatan hapus 4 game contoh begitu konten asli siap.
+
+Status `docs/README.md` diperbarui: `.pages.yml` sudah live, konten masih 4 game contoh. Dev server dimatikan (`npm run dev`, port 5173 bebas). Branch `development` sinkron dengan `origin` di `de8c97b`.
+
+---
+
+## 2026-12-07 — Rilis ke produksi (merge development → main)
+
+Merge `--no-ff`, commit `54d9e58`. Build + lint diverifikasi di `main` sebelum push (prinsip `08-alur-git.md`).
+
+| Uji | Hasil |
+| --- | --- |
+| `npm run build` / `npm run lint` di `main` | lolos, 0 error |
+| File ter-track | 51 file; tidak ada `node_modules`, `dist`, `.commandcode` |
+| Workflow "Deploy to GitHub Pages" run #5 | `completed` / `success` |
+| Bundle live | `assets/index-UV5zeCNW.js` (sama dengan build lokal) |
+| Live — katalog | 4 kartu, chip Unggulan/Genre/Platform, tanpa harga |
+| Live — detail `#/game/celeste` | H1 "Celeste", Ringkasan 4 baris, tanpa harga |
+
+`.pages.yml` sekarang ada di `main`, jadi Pages CMS bisa langsung connect ke branch itu.
+
+---
+
 ## 2026-12-07 — Skema konten untuk Pages CMS
 
 **Keputusan**: CMS dipilih **Pages CMS** (login GitHub langsung, tanpa OAuth proxy). Ini menaikkan prioritas CMS di atas pengisian konten, karena konten asli akan diinput dari panel CMS, bukan edit JSON manual.

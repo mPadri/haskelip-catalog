@@ -178,26 +178,31 @@ export function GameDetailPage({ slug }: { slug: string }) {
                 </div>
               ))}
             </dl>
-            <a
-              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-on-brand transition-colors duration-150 hover:bg-brand-strong hover:text-white"
-              href={game.downloadUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Unduh ${game.title} (membuka tab baru)`}
-            >
-              Unduh
-              <svg
-                aria-hidden="true"
-                className="size-4"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                viewBox="0 0 24 24"
-              >
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                <path d="M15 3h6v6M10 14 21 3" />
-              </svg>
-            </a>
+            <div className="mt-5 flex flex-col gap-2">
+              {game.downloads.map((download) => (
+                <a
+                  key={download.url}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-center text-sm font-semibold text-on-brand transition-colors duration-150 hover:bg-brand-strong hover:text-white"
+                  href={download.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${download.label} — membuka tab baru`}
+                >
+                  {download.label}
+                  <svg
+                    aria-hidden="true"
+                    className="size-4 shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <path d="M15 3h6v6M10 14 21 3" />
+                  </svg>
+                </a>
+              ))}
+            </div>
             <p className="mt-3 text-xs leading-relaxed text-ink-muted">
               Tautan mengarah ke toko resmi penerbit.
             </p>

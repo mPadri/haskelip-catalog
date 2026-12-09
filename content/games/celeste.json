@@ -5,7 +5,9 @@
   "platforms": ["PC", "Switch", "PlayStation", "Xbox"],
   "releaseYear": 2018,
   "developer": "Maddy Makes Games",
-  "downloadUrl": "https://store.steampowered.com/app/504230/Celeste/",
+  "downloads": [
+    { "label": "Steam", "url": "https://store.steampowered.com/app/504230/Celeste/" }
+  ],
   "featured": true,
   "longDescription": "Celeste terlihat seperti platformer sulit biasa, tapi di baliknya ada cerita tentang kecemasan dan rasa tidak cukup. Madeline mendaki Gunung Celeste, dan setiap babnya membuka mekanik baru yang langsung dipakai di ruangan-ruangan buatan tangan. Kamu bisa mati ratusan kali, tapi respawn-nya instan — jadi frustrasinya pendek dan rasa berkembangnya terasa nyata.",
   "highlights": [

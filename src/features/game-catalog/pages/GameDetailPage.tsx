@@ -98,7 +98,7 @@ export function GameDetailPage({ slug }: { slug: string }) {
             <h2 id="about-heading" className="text-xl font-bold tracking-tight text-ink">
               Tentang game ini
             </h2>
-            <p className="text-pretty leading-relaxed text-ink-muted">
+            <p className="whitespace-pre-line text-pretty leading-relaxed text-ink-muted">
               {game.longDescription ?? game.description}
             </p>
           </section>

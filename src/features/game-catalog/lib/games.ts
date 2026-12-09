@@ -5,7 +5,7 @@ type GameData = {
   platforms: string[]
   releaseYear: number
   developer: string
-  downloadUrl: string
+  downloads: Array<{ label: string; url: string }>
   featured: boolean
   longDescription?: string
   highlights?: string[]

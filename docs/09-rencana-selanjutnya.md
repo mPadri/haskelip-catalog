@@ -12,7 +12,7 @@ Ringkasnya: field opsional `postedAt` untuk urutan "terbaru", beranda hanya 6 ka
 
 ## 2. Konten game asli channel — dikerjakan dari CMS (milik pemilik)
 
-Input langsung lewat panel CMS, bukan edit JSON manual (Pages CMS sudah terbukti bisa commit → deploy). Per game isi: `title`, `description`, `genre`, `platforms`, `releaseYear`, `developer`, `downloadUrl`, `featured`, plus opsional `longDescription`, `highlights[]`, `channelVideos[]`.
+Input langsung lewat panel CMS, bukan edit JSON manual (Pages CMS sudah terbukti bisa commit → deploy). Per game isi: `title`, `description`, `genre`, `platforms`, `releaseYear`, `developer`, `downloads[]` (minimal satu, tiap item `label` + `url`), `featured`, plus opsional `longDescription`, `highlights[]`, `channelVideos[]`.
 
 - Nama file dibuat otomatis dari `title` (`{primary}.json`) — **slug = nama file**, jadi judul yang diketik menentukan URL (`#/game/<slug>`).
 - **Rename lewat CMS = URL berubah**, link lama mati. Hati-hati mengedit `title` game yang sudah dibagikan.

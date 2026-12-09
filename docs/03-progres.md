@@ -4,6 +4,21 @@ Catatan kronologis. Entri terbaru di atas.
 
 ---
 
+## 2026-12-09 — Tombol unduh ganda dengan label dari CMS
+
+**Perubahan skema**: `downloadUrl: string` diganti `downloads: Array<{ label, url }>`.
+
+- Halaman detail kini merender **satu tombol per entri** di panel Ringkasan, dengan teks tombol = `label` (diisi dari CMS), bukan hardcode "Unduh".
+- `.pages.yml`: field `downloadUrl` diganti objek-list `downloads` (`label` + `url`, `list.min: 1`, pola sama seperti `channelVideos`).
+- `games.ts`: tipe `downloads`; `GameDetailPage.tsx`: `.map()` tombol, `aria-label` = `${label} — membuka tab baru`.
+- 4 JSON contoh dimigrasi (label "Steam"/"itch.io").
+- Docs: `01-setup.md` (contoh JSON + catatan), `04-deploy.md` (tabel field), `09-rencana-selanjutnya.md`.
+
+**Verifikasi**: `npm run build` lolos, `npm run lint` 0 error (17 file). Di browser `#/game/celeste` dua tombol tampil rapi saat diuji dengan tautan kedua sementara (lalu dikembalikan), label custom benar.
+
+---
+
+
 ## 2026-12-08 — Rencana beranda 6 terbaru + halaman daftar berpaginasi
 
 **Tidak ada perubahan kode.** Permintaan dicatat sebagai rencana untuk sesi berikutnya: **[10-beranda-terbaru-dan-pagination.md](./10-beranda-terbaru-dan-pagination.md)**.

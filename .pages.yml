@@ -52,14 +52,31 @@ content:
         label: Developer
         type: string
         required: true
-      - name: downloadUrl
-        label: URL unduh
-        type: string
+      - name: downloads
+        label: Tautan unduh
+        type: object
         required: true
-        description: Tautan ke toko resmi penerbit.
-        pattern:
-          regex: '^https?://'
-          message: 'URL harus diawali http:// atau https://'
+        description: Satu game bisa punya lebih dari satu tombol unduh.
+        list:
+          min: 1
+          collapsible:
+            collapsed: false
+            summary: '{label}'
+        fields:
+          - name: label
+            label: Teks tombol
+            type: string
+            required: true
+            description: Teks yang tampil di tombol, mis. Steam, itch.io, Unduh versi gratis.
+            options:
+              maxlength: 60
+          - name: url
+            label: URL
+            type: string
+            required: true
+            pattern:
+              regex: '^https?://'
+              message: 'URL harus diawali http:// atau https://'
       - name: featured
         label: Unggulan
         type: boolean

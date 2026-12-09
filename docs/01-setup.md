@@ -68,9 +68,13 @@ Field yang wajib ada:
   "platforms": ["PC", "Switch"],
   "releaseYear": 2024,
   "developer": "Nama Studio",
-  "downloadUrl": "https://contoh.com/unduh",
+  "downloads": [
+    { "label": "Steam", "url": "https://contoh.com/unduh" }
+  ],
   "featured": false
 }
 ```
+
+`downloads` adalah daftar tombol unduh di halaman detail — boleh lebih dari satu. Tiap item punya `label` (teks tombol, diisi bebas) dan `url`. Minimal satu.
 
 Field opsional: `longDescription`, `highlights[]`, `channelVideos[]` (`title` + `url`).

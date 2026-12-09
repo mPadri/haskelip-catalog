@@ -73,7 +73,7 @@ Koleksi `games` di `.pages.yml`:
 | `platforms` | select (multiple) | `PC`, `Switch`, `PlayStation`, `Xbox`, `Mobile` |
 | `releaseYear` | number | 1970–2100 |
 | `developer` | string | |
-| `downloadUrl` | string | Wajib `http(s)://` |
+| `downloads` | object (list) | Minimal 1; tiap item `label` (teks tombol) + `url` (wajib `http(s)://`) |
 | `featured` | boolean | Badge "Unggulan" |
 | `longDescription` | text | Fallback ke `description` jika kosong |
 | `highlights` | string (list, maks 6) | Bagian "Yang bikin menarik" |

@@ -203,9 +203,9 @@ export function GameDetailPage({ slug }: { slug: string }) {
                 </a>
               ))}
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-ink-muted">
+            {/* <p className="mt-3 text-xs leading-relaxed text-ink-muted">
               Tautan mengarah ke toko resmi penerbit.
-            </p>
+            </p> */}
           </div>
 
           <a

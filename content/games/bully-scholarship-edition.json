@@ -1,0 +1,24 @@
+{
+  "title": "Bully: Scholarship Edition",
+  "description": "Bully tells the story of mischievous 15-year-old Jimmy Hopkins as he goes through the hilarity and awkwardness of adolescence. Beat the jocks at dodge ball, play pranks on the preppies, save the nerds, kiss the girl and navigate the social hierarchy in the worst school around.",
+  "genre": "Adventure",
+  "platforms": [
+    "PC",
+    "Mobile",
+    "PlayStation",
+    "Xbox"
+  ],
+  "releaseYear": 2008,
+  "developer": "Rockstar New England",
+  "downloads": [
+    {
+      "label": "APK",
+      "url": "https://github.com/KMODs-dev/Bully-Scholarship-Edition-Recompiled-ARM64/releases"
+    },
+    {
+      "label": "DATA",
+      "url": "https://gofile.io/d/41UQkD"
+    }
+  ],
+  "featured": true
+}

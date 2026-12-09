@@ -9,6 +9,7 @@
     "Xbox"
   ],
   "releaseYear": 2008,
+  "postedAt": "2026-12-09",
   "developer": "Rockstar New England",
   "downloads": [
     {
@@ -20,5 +21,11 @@
       "url": "https://gofile.io/d/41UQkD"
     }
   ],
-  "featured": true
+  "featured": true,
+  "channelVideos": [
+    {
+      "title": " GILA! Bully PC Sekarang Bisa di HP, Work 100%?",
+      "url": "https://www.youtube.com/watch?v=Dw2dHE0P4IY&t=72s"
+    }
+  ]
 }

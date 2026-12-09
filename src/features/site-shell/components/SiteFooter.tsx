@@ -18,8 +18,7 @@ export function SiteFooter() {
                 {channel.name}
               </p>
               <p className="max-w-md text-sm leading-relaxed text-ink-muted">
-                Clip momen, first impression game terbaru, dan gameplay live — sekadar
-                hiburan bareng.
+                First impression game terbaru, gameplay, tutorial dan informasi game terbaru.
               </p>
             </div>
           </div>
@@ -62,8 +61,7 @@ export function SiteFooter() {
         </div>
 
         <p className="border-t border-line pt-6 text-xs leading-relaxed text-ink-muted">
-          Semua tautan unduhan mengarah ke toko resmi masing-masing penerbit. Situs ini
-          tidak menghosting berkas game apa pun.
+          Situs ini tidak menghosting berkas game apa pun.
         </p>
       </div>
     </footer>

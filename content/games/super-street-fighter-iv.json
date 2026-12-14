@@ -1,0 +1,20 @@
+{
+  "title": "Super Street Fighter IV",
+  "description": "Capcom merilis Super Street Fighter IV setelah Street Fighter IV (2008) mendapat sambutan positif. Update ini menambahkan 10 karakter baru berdasarkan masukan komunitas, termasuk dua karakter baru di seri (Juri dan Hakan) serta karakter lama dari Super Street Fighter II (T. Hawk dan Dee Jay)",
+  "genre": "Fighting",
+  "platforms": [
+    "PlayStation",
+    "Xbox"
+  ],
+  "releaseYear": 2010,
+  "postedAt": "2026-12-14",
+  "developer": "Capcom",
+  "downloads": [
+    {
+      "label": "ShadowHub",
+      "url": "https://shadow-hub.shadow-hub-servidor.workers.dev/media/app/ShadowHub-0.1.18-20.apk"
+    }
+  ],
+  "featured": false,
+  "longDescription": "Super Street Fighter ini di porting oleh ShadowHub jadi untuk install harus melalui aplikasi tersebut. Untuk pembahasan ShadowHub bisa cek di Channel Telegram ku ya"
+}

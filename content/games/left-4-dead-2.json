@@ -1,0 +1,22 @@
+{
+  "title": "Left 4 Dead 2",
+  "description": "Set in the zombie apocalypse, Left 4 Dead 2 is a co-operative action horror FPS takes you and your friends through the cities, swamps and cemeteries of the Deep South, from Savannah to New Orleans across five expansive campaigns.",
+  "genre": "FPS",
+  "platforms": [
+    "PC"
+  ],
+  "releaseYear": 2009,
+  "postedAt": "2026-12-17",
+  "developer": "Valve",
+  "downloads": [
+    {
+      "label": "APK",
+      "url": "https://www.mediafire.com/file/yl0r7b3wt35mydp/Left4Dead2Android-0.1.6+(3).zip/file"
+    },
+    {
+      "label": "DATA",
+      "url": "https://steamrip.com/left-4-dead-2-free-download-1g/"
+    }
+  ],
+  "featured": false
+}

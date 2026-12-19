@@ -1,0 +1,23 @@
+{
+  "title": "Smackdown: Here Comes The Pain",
+  "description": "WWE SmackDown! Here Comes the Pain is the 2003 PlayStation 2 wrestling game from Yuke's and THQ that many fans still rank as the series' high point, thanks to its grapple system and the first Elimination Chamber and Bra and Panties matches.",
+  "genre": "fighting",
+  "platforms": [
+    "PlayStation"
+  ],
+  "releaseYear": 2003,
+  "postedAt": "2026-12-19",
+  "developer": "THQ",
+  "downloads": [
+    {
+      "label": "APK",
+      "url": "https://github.com/PotatoRecomp/HCTP-PS2Recomp/releases/"
+    },
+    {
+      "label": "DATA",
+      "url": "https://buzzheavier.com/n4fw0m9heim7"
+    }
+  ],
+  "featured": true,
+  "longDescription": "Tutorial\n1. Instal APK dan beri izin Akses Semua File.\n2. Taruh file .iso atau .chd di /storage/emulated/0/HCTP/.\n3. Buka game dan atur lewat tombol menu di atas layar."
+}

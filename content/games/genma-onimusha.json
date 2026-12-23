@@ -1,0 +1,25 @@
+{
+  "title": "Genma Onimusha",
+  "description": "The Genma were born out of chaos by the Creator God Fortinbras, who also created mankind in the Human World for the Genma to prey upon. Residing within the Demon World, the Genma prepared to launch an invasion into the Human World",
+  "genre": "Action Adventure",
+  "platforms": [
+    "PlayStation",
+    "Switch",
+    "Xbox"
+  ],
+  "releaseYear": 2001,
+  "postedAt": "2026-12-23",
+  "developer": "Capcom",
+  "downloads": [
+    {
+      "label": "APK",
+      "url": "https://github.com/EkoSaputro14/genma-recomp-android/releases"
+    },
+    {
+      "label": "DATA",
+      "url": "https://drive.google.com/file/d/1i_LXMJH5ylOa9MxjSn9JyDpED5aj6dZN/view"
+    }
+  ],
+  "featured": false,
+  "longDescription": "Tutorial\n- Comot semua bahan-bahan\n- Ekstrak file data\n- Install dan buka APK lalu tap Allow access dan enable Allow access file\n- tap import game lalu arahkan ke file ISO\nSelesai"
+}

@@ -62,7 +62,8 @@ website/
 │   │   │   ├── components/    # GameCard, GameGrid, FilterChip, Pagination
 │   │   │   ├── lib/
 │   │   │   │   ├── games.ts       # loader import.meta.glob + tipe + urutan postedAt
-│   │   │   │   └── pagination.ts  # PAGE_SIZE, totalPages, clampPage, paginate
+│   │   │   │   ├── pagination.ts  # PAGE_SIZE, totalPages, clampPage, paginate
+│   │   │   │   └── search.ts      # matchesTitle (pencarian judul)
 │   │   │   └── pages/         # LatestGamesSection, GameListPage, GameDetailPage
 │   │   └── site-shell/
 │   │       ├── components/    # SiteHeader, ChannelHero, SiteFooter
@@ -96,7 +97,7 @@ beranda: LatestGamesSection (6 terbaru)   #/games: GameListPage (filter + pagina
 GameGrid → GameCard (link ke detail)
 ```
 
-Halaman daftar memakai helper murni `pagination.ts` (`filter → totalPages → clampPage → paginate`), dan filter/pagination disimpan di query string hash.
+Halaman daftar memakai helper murni `pagination.ts` (`filter → totalPages → clampPage → paginate`) dan `search.ts` (`matchesTitle` untuk pencarian judul); filter, pencarian, dan pagination disimpan di query string hash (`?genre=`, `?platform=`, `?q=`, `?page=`).
 
 Semua data ikut ter-bundle ke JS saat build. Tidak ada fetch runtime, jadi situs tetap jalan penuh tanpa backend.
 
@@ -108,7 +109,7 @@ Semua data ikut ter-bundle ke JS saat build. Tidak ada fetch runtime, jadi situs
 | Data JSON per game, bukan satu array besar | Enak diedit lewat CMS, diff Git rapi, dan siap dipakai Decap/Sveltia tanpa ubah komponen. |
 | `import.meta.glob` eager | Tidak perlu fetch, tidak ada loading state, hasil build deterministik. |
 | `base: './'` di Vite | Aman untuk GitHub Pages project site (`/nama-repo/`) maupun custom domain. |
-| Hash routing buatan sendiri | GitHub Pages statis; `useHashRoute` cukup tanpa dependency router. Query string dipakai untuk filter dan `?page=`. |
+| Hash routing buatan sendiri | GitHub Pages statis; `useHashRoute` cukup tanpa dependency router. Query string dipakai untuk filter, pencarian (`?q=`), dan `?page=`. |
 | Beranda 6 kartu + halaman `#/games` | Beranda ringkas (6 terbaru via `postedAt`); daftar lengkap + filter + pagination pindah ke halaman sendiri. |
 | Pagination 9 per halaman | 3×3 cocok dengan `lg:grid-cols-3`; helper murni tanpa React agar mudah diuji. |
-| State filter & pagination di URL | Bisa di-bookmark/dibagikan, tombol back/forward berfungsi, tanpa library state. |
+| State filter, pencarian, & pagination di URL | Bisa di-bookmark/dibagikan, tombol back/forward berfungsi, tanpa library state. |

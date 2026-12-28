@@ -4,14 +4,74 @@ Catatan kronologis. Entri terbaru di atas.
 
 ---
 
-## 2026-12-09 — Penyesuaian teks footer (belum di-commit)
+## 2026-12-28 — Pencarian judul di halaman `#/games`
 
-Perubahan di working tree `src/features/site-shell/components/SiteFooter.tsx`:
+**Fitur**: kotak cari di panel filter `GameListPage`, mencocokkan **judul game saja** (case-insensitive, substring, spasi di-trim). Query tersimpan di URL sebagai `?q=`, jadi bisa di-bookmark/di-share dan bertahan saat reload; setiap perubahan query mereset `page`.
+
+- `lib/search.ts` baru: `matchesTitle(title, query)`; 5 unit test.
+- `hash-route.ts`: `replaceHashParams()` — memakai `history.replaceState` + dispatch `hashchange` supaya ketikan tidak membanjiri history; 2 unit test. Logika update param dibagi dengan `setHashParams`.
+- `GameListPage.tsx`: input `type="search"` terkontrol langsung dari URL (tanpa state/effect lokal — menghindari warning `set-state-in-effect`), ikut filter genre/platform, pagination tetap membawa `q`, empty state khusus saat query tidak cocok.
+- `App.tsx`: efek scroll/fokus dilewati saat pengguna sedang mengetik (`activeElement` input/textarea), supaya mengetik dari `?page=2` tidak merebut fokus ke `main`.
+- Tidak ada perubahan `.pages.yml` atau dependency baru.
+
+**Verifikasi**
+
+| Uji | Hasil |
+| --- | --- |
+| `npm test` | 4 file, 31 test lolos (24 lama + 7 baru) |
+| `npm run lint` | 0 warning, 0 error (27 file) |
+| `npm run build` | lolos, JS 275.68 kB (gzip 85.99 kB), CSS 26.30 kB (gzip 5.73 kB) |
+| Ketik "gta" (fill) | `#/games?q=gta`, 1 game (GTA San Andreas), fokus tetap di input, `history.length` tidak bertambah |
+| Kombinasi filter | `#/games?q=gta&genre=Open+World`, 1 game |
+| Hapus query via keyboard | `#/games?genre=Open+World`, 2 game |
+| Query tanpa hasil | "0 game" + pesan `Tidak ada game dengan judul yang cocok dengan "zzzz".` |
+| Deep link `#/games?q=gta` | input terisi "gta", 1 game |
+| Dari `?page=2` ketik "a" | `page` hilang → `#/games?q=a`, fokus tetap di `#game-search` |
+| Ketik per karakter "fifa" | input "fifa", 2 game (FIFA 17, FIFA Street 2) |
+
+Catatan lingkungan: `npm test` gagal dengan error environment (`Cannot read properties of undefined (reading 'config')`) bila dijalankan lewat `cmd.exe`; lewat PowerShell lolos. Pakai PowerShell untuk menjalankan Vitest di mesin ini.
+
+---
+
+## 2026-12-09 — Ringkasan sesi
+
+Semua pekerjaan hari ini sudah di-commit, di-merge ke `main`, dan live. `main` = `development` = `42f3246`.
+
+| Fitur / perbaikan | Commit |
+| --- | --- |
+| Tombol unduh ganda, label diisi dari CMS (`downloads[]`) | `85c2b6e` |
+| Beranda 6 game terbaru + halaman `#/games` berpaginasi | `d60013d` |
+| Vitest + 24 unit test (`games`, `pagination`, `hash-route`) | `dfbeaa2` |
+| Teks footer diperbarui | `3f611c3` |
+| Deskripsi panjang detail menghormati baris baru | `e2b6ba3` |
+| Konten: Fatal Frame Collection + update Bully (via CMS) | `e477ab2` dkk |
+
+Verifikasi akhir: 24 test lolos, `npm run build` lolos, `npm run lint` 0 warning / 0 error.
+
+**Berikutnya** (detail di [09-rencana-selanjutnya.md](./09-rencana-selanjutnya.md)): isi konten asli lewat CMS (#2); sisa kecil — `genre` jadi `select`, audit `overscroll`, hapus game contoh, branch protection; opsional — cover game, custom domain, analytics, halaman video channel.
+
+---
+
+## 2026-12-09 — Deskripsi panjang detail menghormati baris baru
+
+**Masalah**: deskripsi panjang Fatal Frame yang diinput dengan Enter di CMS tampil jadi satu paragraf.
+
+**Diagnosis**: newline benar-benar tersimpan di JSON `longDescription`, tetapi dirender dalam satu `<p>` sehingga di-collapse HTML. **Bukan bug Pages CMS.**
+
+**Perbaikan**: tambah `whitespace-pre-line` pada paragraf "Tentang game ini" di `GameDetailPage.tsx`. Commit `e2b6ba3`, merge ke `main` `42f3246`; live (CSS memuat rule `whitespace-pre-line`).
+
+Catatan: beberapa baris konten mengandung karakter U+200E (left-to-right mark) tak terlihat — berasal dari input CMS, bukan rendering; hapus di CMS bila tidak diinginkan.
+
+---
+
+## 2026-12-09 — Penyesuaian teks footer
+
+Perubahan `SiteFooter.tsx`:
 
 - Deskripsi footer jadi: "First impression game terbaru, gameplay, tutorial dan informasi game terbaru."
 - Catatan bawah: kalimat "Semua tautan unduhan mengarah ke toko resmi masing-masing penerbit." dihapus; tinggal "Situs ini tidak menghosting berkas game apa pun."
 
-Status: **belum di-commit**.
+Commit `3f611c3`, merge ke `main` `23c1c89`, live.
 
 ---
 

@@ -22,7 +22,7 @@ Kalau nanti pindah ke hosting yang mendukung rewrite (Netlify/Vercel/Cloudflare 
 | --- | --- |
 | `/` atau `/#/` | Beranda (hero + 6 game terbaru) |
 | `/#/games` | Daftar semua game (filter + pagination) |
-| `/#/games?genre=…&platform=…&page=…` | Daftar terfilter / halaman tertentu |
+| `/#/games?genre=…&platform=…&q=…&page=…` | Daftar terfilter / dicari (judul) / halaman tertentu |
 | `/#/game/<slug>` | Detail game |
 | `/#/game/<slug-tidak-ada>` | Halaman "Game tidak ditemukan" |
 
@@ -34,12 +34,14 @@ Kalau nanti pindah ke hosting yang mendukung rewrite (Netlify/Vercel/Cloudflare 
 - `gamePath(slug)` → `#/game/<slug>`
 - `gamesPath()` → `#/games`
 - `homePath()` → `#/`
-- `hashHref(path, params, updates)` → href yang mempertahankan query string (dipakai pagination agar filter tidak hilang)
+- `hashHref(path, params, updates)` → href yang mempertahankan query string (dipakai pagination agar filter dan `?q=` tidak hilang)
+- `replaceHashParams(updates)` → mengubah query string lewat `history.replaceState` (plus dispatch event `hashchange`), dipakai kotak pencarian agar tiap ketikan tidak menambah history entry
 
 `src/app/App.tsx` membaca path dan memotong prefix `/game/`. Urutan render: `path` berawalan `/game/` → `GameDetailPage`; `path === '/games'` → `GameListPage`; selain itu → hero + `LatestGamesSection`. Detail mengatur judulnya sendiri. Efek sampingnya:
 
 - `window.scrollTo(0, 0)` saat `path` **atau** `page` berubah — pindah halaman daftar scroll ke atas, ganti filter tidak.
 - `document.title`: beranda `HasKelip — Katalog Game`; `#/games` → `Semua Game — Katalog Game HasKelip`.
+- Efek scroll + fokus dilewati saat `document.activeElement` adalah input/textarea — mencegah fokus direbut saat pengguna mengetik pencarian (mis. perubahan `page` saat query berubah).
 
 ## Detail kartu → halaman
 

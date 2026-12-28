@@ -5,6 +5,7 @@ import {
   gamesPath,
   hashHref,
   homePath,
+  replaceHashParams,
   setHashParams,
 } from './hash-route'
 
@@ -62,5 +63,24 @@ describe('setHashParams', () => {
     window.location.hash = '#/games?genre=Platformer&page=2'
     setHashParams({ page: null })
     expect(window.location.hash).toBe('#/games?genre=Platformer')
+  })
+})
+
+describe('replaceHashParams', () => {
+  beforeEach(() => {
+    window.location.hash = '#/games'
+  })
+
+  it('writes merged params without adding a history entry', () => {
+    const historyLength = window.history.length
+    replaceHashParams({ q: 'gta', page: null })
+    expect(window.location.hash).toBe('#/games?q=gta')
+    expect(window.history.length).toBe(historyLength)
+  })
+
+  it('removes a param when given null and keeps the rest', () => {
+    window.location.hash = '#/games?q=gta&page=2'
+    replaceHashParams({ page: null })
+    expect(window.location.hash).toBe('#/games?q=gta')
   })
 })

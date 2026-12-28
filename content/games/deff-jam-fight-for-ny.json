@@ -1,0 +1,29 @@
+{
+  "title": "Deff Jam: Fight for NY",
+  "description": "Def Jam: Fight for NY is a fighting game and the second main entry in the Def Jam series, following Def Jam Vendetta.",
+  "genre": "Fighting",
+  "platforms": [
+    "PlayStation",
+    "Xbox"
+  ],
+  "releaseYear": 2004,
+  "postedAt": "2026-12-28",
+  "developer": "AKI Corporation EA Canada",
+  "downloads": [
+    {
+      "label": "APK",
+      "url": "https://github.com/PotatoRecomp/DefJam-FFNY-Android/releases"
+    },
+    {
+      "label": "DATA",
+      "url": "https://dl2.nyaw.it/mirror/gw/Def_Jam_Fight_for_NY.7z"
+    }
+  ],
+  "featured": true,
+  "channelVideos": [
+    {
+      "title": "Deff Jam: Fight for NY",
+      "url": "https://youtu.be/V-1kJQkyJ1Y?si=4kMceDvZ9cHFD6em"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "MotoGP 08",
+  "description": "MotoGP 08 was the last MotoGP developed by Milestone after Capcom temporarily took over the license. In my opinion, after GP 500, it's tied for the best PC MotoGP game with perhaps MotoGP 19 from a simulation perspective.",
+  "genre": "Racing",
+  "platforms": [
+    "PC",
+    "PlayStation",
+    "Xbox"
+  ],
+  "releaseYear": 2008,
+  "postedAt": "2026-12-28",
+  "developer": "Milestone",
+  "downloads": [
+    {
+      "label": "APK",
+      "url": "https://github.com/PotatoRecomp/MotoGP08-PS2Recomp"
+    },
+    {
+      "label": "DATA",
+      "url": "https://drive.google.com/file/d/1ZXwLQfsGsO3P7_Uq6HIqwIjMr8MhdwD6/view?usp=drivesdk"
+    }
+  ],
+  "featured": true,
+  "longDescription": "Tutorial\n- Comot semua bahan-bahan\n- Ekstrak file DATA (Passwordnya: test) \n- Buat folder di emulated/0 dengan nama MotoGP08\n- Install dan buka APK tap izinkan lalu enable Allow access file\nSelesai"
+}

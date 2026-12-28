@@ -1,0 +1,18 @@
+{
+  "title": "Feeding Frenzy 2",
+  "description": "The feeding frenzy begins again! Swim and swerve through underwater worlds, chow down on smaller fish, and chomp your way to ocean supremacy. But watch out: boatloads of pesky predators are looking to make lunch out of you.",
+  "genre": "Casual",
+  "platforms": [
+    "PC"
+  ],
+  "releaseYear": 2006,
+  "postedAt": "2026-12-17",
+  "developer": " PopCap Games, Inc.",
+  "downloads": [
+    {
+      "label": "APK",
+      "url": "https://github.com/moonshadow898/Feeding-Frenzy-2-android-edition/releases"
+    }
+  ],
+  "featured": false
+}

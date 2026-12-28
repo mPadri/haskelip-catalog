@@ -1,0 +1,24 @@
+{
+  "title": "MX Unleashed",
+  "description": "MX Unleashed is a motocross racing game focused on career progression through Supercross and Outdoor National competitions, plus freestyle challenges in open off-road environments.",
+  "genre": "Sports",
+  "platforms": [
+    "PlayStation",
+    "Xbox"
+  ],
+  "releaseYear": 2004,
+  "postedAt": "2026-12-16",
+  "developer": "Rainbow Studios",
+  "downloads": [
+    {
+      "label": "APK",
+      "url": "https://github.com/FIZL0/openmx/releases"
+    },
+    {
+      "label": "DATA",
+      "url": "https://romspure.cc/download/mx-unleashed-2-16291/3"
+    }
+  ],
+  "featured": false,
+  "longDescription": "Tutorial \n- Comot semua bahan-bahan \n- Ekstrak file DATA\n- Install dan buka apk tap dimana aja arahkan ke iso tunggu sampai selesai \nSelesai "
+}

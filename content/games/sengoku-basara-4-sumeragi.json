@@ -1,0 +1,31 @@
+{
+  "title": "Sengoku Basara 4 Sumeragi",
+  "description": "Sumeragi adalah puncak kreativitas Sengoku Basara 4, menambah cerita, karakter, dan fitur baru, sekaligus memperluas pengalaman aksi visual yang spektakuler. Cocok untuk penggemar yang ingin merasakan versi “super” dari seri ini.",
+  "genre": "Action Adventure",
+  "platforms": [
+    "PlayStation"
+  ],
+  "releaseYear": 2015,
+  "postedAt": "2026-12-14",
+  "developer": "Capcom",
+  "downloads": [
+    {
+      "label": "APK LITE",
+      "url": "https://github.com/PotatoRecomp/B4S-Android/releases"
+    },
+    {
+      "label": "DATA LITE",
+      "url": "https://buzzheavier.com/480a8ti5dcx0"
+    },
+    {
+      "label": "DATA UPDATE",
+      "url": "https://buzzheavier.com/n5dd70v5zeoh"
+    },
+    {
+      "label": "SAVE DATA",
+      "url": "https://www.mediafire.com/file/2c7j44acts5x2to/BSR-Saves-20261207-122303.zip/file"
+    }
+  ],
+  "featured": true,
+  "longDescription": "Tutorial\n\n- Comot semua bahan-bahan (untuk apk yang lite comot yang ada tulisan litenya)\nyang terpenting comot file APK, DATA dan DATA UPDATE\n- Buat folder dengan nama B4S-Lite di emulated/0 (tulisan nama folder harus sama)\n- Pindahkan file semua file .pkg ke dalam folder B4S-Lite\n- Install dan buka apk launcher \nNanti akan muncul tahapan setting nya tinggal ikutin aja kalo ga muncul bisa lewati di kanan atas lalu ikuti step ku ini\n- Klik izinkan Akses File\n- Pilih game arahkan ke CUSA01159-lite2.pkg\n- Jika minta update pilih tambah update .pkg arahkan ke file pkg yang namanya superPSX lalu pilih siapkan dan pilih baca langsung dari .pkg jika berhasil kolom game akan centang hijau \n- Selanjutnya klik unduh driver pilih yang sudah disarankan \n- Selanjutnya kelik terapkan\nSetelah kolom game, driver dan setelan hijau semua berarti sudah selesai "
+}

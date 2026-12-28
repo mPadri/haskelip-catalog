@@ -1,0 +1,23 @@
+{
+  "title": "Attack On Titan",
+  "description": "Attack on Titan is a hack and slash video game developed by Omega Force and published by Koei Tecmo, released for the PlayStation Vita on August 26, 2016. The game is based on the popular anime series and features ten playable characters, including Eren Yeager and Mikasa Ackerman.",
+  "genre": "Action",
+  "platforms": [
+    "PlayStation"
+  ],
+  "releaseYear": 2016,
+  "postedAt": "2026-12-28",
+  "developer": "Omega Force",
+  "downloads": [
+    {
+      "label": "APK",
+      "url": "https://github.com/PotatoRecomp/Attack-on-Titan-Recomp/releases"
+    },
+    {
+      "label": "DATA",
+      "url": "https://buzzheavier.com/l5ghtm7asmbr"
+    }
+  ],
+  "featured": true,
+  "longDescription": "Tutorial\n- Comot semua bahan-bahan\n- Install dan buka APK tap Indonesia jika mau bahasa indonesia\n- Tap beri izin lalu enable Allow access file\n- Tap pilih file game arahkan ke file DATA yang masih dalam bentuk .zip tunggu sampai selesai\n- Setelah selesai, bebas pilih tap Main atau Hapus zip\nSelesai"
+}

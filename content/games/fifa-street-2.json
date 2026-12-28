@@ -1,0 +1,24 @@
+{
+  "title": "FIFA Street 2",
+  "description": "Play an amazing football game on the streets and discover and use new moves and tricks that you can’t find in the official games in FIFA Street 2! Learn various tricks and be the first to score the required number to win the match!",
+  "genre": "Sports",
+  "platforms": [
+    "PlayStation",
+    "Xbox"
+  ],
+  "releaseYear": 2012,
+  "postedAt": "2026-12-16",
+  "developer": "EA Canada",
+  "downloads": [
+    {
+      "label": "APK",
+      "url": "https://github.com/PrdnID/FS2-Android/releases"
+    },
+    {
+      "label": "DATA",
+      "url": "https://vimm.net/vault/15415"
+    }
+  ],
+  "featured": true,
+  "longDescription": "Tutorial \n- Comot semua bahan-bahan \n- Ekstrak file DATA\n- Install dan buka APK\n- Klik Allow Access enable Allow access file lalu back\n- Klik import arahkan ke file iso\nSelesai "
+}

@@ -1,0 +1,23 @@
+{
+  "title": "God Hand",
+  "description": "God Hand is a single-player beat ’em up game developed by Clover Studio and published by Capcom for the PlayStation 2. It follows martial artist Gene, who wields a legendary divine arm while protecting his companion Olivia and battling demons seeking to resurrect Angra.",
+  "genre": "RPG",
+  "platforms": [
+    "PlayStation"
+  ],
+  "releaseYear": 2006,
+  "postedAt": "2026-12-21",
+  "developer": "Clover Studio",
+  "downloads": [
+    {
+      "label": "APK",
+      "url": "https://github.com/PotatoRecomp/GodHand-PS2Recomp/releases/"
+    },
+    {
+      "label": "DATA",
+      "url": "https://buzzheavier.com/qqn1n2vtnc8t"
+    }
+  ],
+  "featured": true,
+  "longDescription": "Tutorial\n\n- Comot semua bahan-bahan\n- Buat folder di emulated/0 dengan nama folder GodHand tulisan harus sama persis\n- Pindahkan file ISO ke dalam folder GodHand\n- Install dan buka APK lalu enable Allow access file\nSelesai"
+}

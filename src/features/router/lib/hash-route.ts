@@ -27,8 +27,10 @@ export function useHashRoute(): HashRoute {
   return route
 }
 
-export function setHashParams(updates: Record<string, string | null>): void {
-  const { path, params } = parseHash()
+function applyParamUpdates(
+  params: URLSearchParams,
+  updates: Record<string, string | null>,
+): void {
   for (const [key, value] of Object.entries(updates)) {
     if (value === null || value === '') {
       params.delete(key)
@@ -36,8 +38,24 @@ export function setHashParams(updates: Record<string, string | null>): void {
       params.set(key, value)
     }
   }
+}
+
+function hashFor(path: string, params: URLSearchParams): string {
   const query = params.toString()
-  window.location.hash = `${path}${query ? `?${query}` : ''}`
+  return `#${path}${query ? `?${query}` : ''}`
+}
+
+export function setHashParams(updates: Record<string, string | null>): void {
+  const { path, params } = parseHash()
+  applyParamUpdates(params, updates)
+  window.location.hash = hashFor(path, params)
+}
+
+export function replaceHashParams(updates: Record<string, string | null>): void {
+  const { path, params } = parseHash()
+  applyParamUpdates(params, updates)
+  window.history.replaceState(null, '', hashFor(path, params))
+  window.dispatchEvent(new Event('hashchange'))
 }
 
 export function gamePath(slug: string): string {

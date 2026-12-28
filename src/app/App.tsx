@@ -27,7 +27,6 @@ function App() {
   const isFirstRender = useRef(true)
 
   useEffect(() => {
-    window.scrollTo(0, 0)
     if (slug === null) {
       document.title = isList
         ? 'Semua Game — Katalog Game HasKelip'
@@ -35,8 +34,12 @@ function App() {
     }
     if (isFirstRender.current) {
       isFirstRender.current = false
+      window.scrollTo(0, 0)
       return
     }
+    const active = document.activeElement
+    if (active instanceof HTMLInputElement || active instanceof HTMLTextAreaElement) return
+    window.scrollTo(0, 0)
     document.getElementById('main')?.focus()
   }, [path, page, slug, isList])
 

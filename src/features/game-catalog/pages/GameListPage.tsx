@@ -4,9 +4,11 @@ import { GameGrid } from '@/features/game-catalog/components/GameGrid'
 import { Pagination } from '@/features/game-catalog/components/Pagination'
 import { games, genres, platforms } from '@/features/game-catalog/lib/games'
 import { clampPage, paginate, totalPages } from '@/features/game-catalog/lib/pagination'
+import { matchesTitle } from '@/features/game-catalog/lib/search'
 import {
   hashHref,
   homePath,
+  replaceHashParams,
   setHashParams,
   useHashRoute,
 } from '@/features/router/lib/hash-route'
@@ -16,6 +18,7 @@ export function GameListPage() {
   const { params } = useHashRoute()
   const genre = params.get('genre')
   const platform = params.get('platform')
+  const query = params.get('q') ?? ''
   const pageParam = params.get('page')
 
   const visibleGames = useMemo(
@@ -23,9 +26,10 @@ export function GameListPage() {
       games.filter(
         (game) =>
           (genre === null || game.genre === genre) &&
-          (platform === null || game.platforms.includes(platform)),
+          (platform === null || game.platforms.includes(platform)) &&
+          matchesTitle(game.title, query),
       ),
-    [genre, platform],
+    [genre, platform, query],
   )
 
   const pages = totalPages(visibleGames.length)
@@ -34,6 +38,10 @@ export function GameListPage() {
 
   const hrefFor = (target: number) =>
     hashHref('/games', params, { page: target === 1 ? null : String(target) })
+
+  function handleSearchChange(value: string) {
+    replaceHashParams({ q: value, page: null })
+  }
 
   return (
     <main
@@ -65,7 +73,7 @@ export function GameListPage() {
               Semua Game
             </h1>
             <p className="text-sm text-ink-muted">
-              Pilih genre atau platform buat mempersempit daftar.
+              Cari judul, atau pilih genre atau platform buat mempersempit daftar.
             </p>
           </div>
           <p aria-live="polite" className="text-sm font-medium text-ink-muted">
@@ -74,6 +82,38 @@ export function GameListPage() {
         </div>
 
         <div className="flex flex-col gap-4 rounded-card border border-line bg-surface-hollow p-4 sm:p-5">
+          <div className="flex flex-col gap-1.5">
+            <label
+              htmlFor="game-search"
+              className="text-xs font-semibold uppercase tracking-wide text-ink-muted"
+            >
+              Cari
+            </label>
+            <div className="relative w-full sm:max-w-sm">
+              <svg
+                aria-hidden="true"
+                className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-muted"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input
+                id="game-search"
+                type="search"
+                value={query}
+                onChange={(event) => handleSearchChange(event.target.value)}
+                placeholder="Cari judul game"
+                autoComplete="off"
+                spellCheck={false}
+                className="w-full rounded-lg border border-line bg-surface-raised py-2 pl-9 pr-3 text-sm text-ink placeholder:text-ink-muted focus:border-brand"
+              />
+            </div>
+          </div>
+
           <div
             role="group"
             aria-labelledby="genre-filter-label"
@@ -128,7 +168,13 @@ export function GameListPage() {
         </div>
 
         {visibleGames.length === 0 ? (
-          <EmptyState message="Belum ada game yang cocok dengan filter ini. Coba pilih kombinasi lain." />
+          <EmptyState
+            message={
+              query.trim() !== ''
+                ? `Tidak ada game dengan judul yang cocok dengan "${query.trim()}".`
+                : 'Belum ada game yang cocok dengan filter ini. Coba pilih kombinasi lain.'
+            }
+          />
         ) : (
           <>
             <GameGrid games={pageGames} />

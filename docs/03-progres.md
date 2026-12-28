@@ -4,6 +4,35 @@ Catatan kronologis. Entri terbaru di atas.
 
 ---
 
+## 2026-12-28 — Pencarian judul di halaman `#/games`
+
+**Fitur**: kotak cari di panel filter `GameListPage`, mencocokkan **judul game saja** (case-insensitive, substring, spasi di-trim). Query tersimpan di URL sebagai `?q=`, jadi bisa di-bookmark/di-share dan bertahan saat reload; setiap perubahan query mereset `page`.
+
+- `lib/search.ts` baru: `matchesTitle(title, query)`; 5 unit test.
+- `hash-route.ts`: `replaceHashParams()` — memakai `history.replaceState` + dispatch `hashchange` supaya ketikan tidak membanjiri history; 2 unit test. Logika update param dibagi dengan `setHashParams`.
+- `GameListPage.tsx`: input `type="search"` terkontrol langsung dari URL (tanpa state/effect lokal — menghindari warning `set-state-in-effect`), ikut filter genre/platform, pagination tetap membawa `q`, empty state khusus saat query tidak cocok.
+- `App.tsx`: efek scroll/fokus dilewati saat pengguna sedang mengetik (`activeElement` input/textarea), supaya mengetik dari `?page=2` tidak merebut fokus ke `main`.
+- Tidak ada perubahan `.pages.yml` atau dependency baru.
+
+**Verifikasi**
+
+| Uji | Hasil |
+| --- | --- |
+| `npm test` | 4 file, 31 test lolos (24 lama + 7 baru) |
+| `npm run lint` | 0 warning, 0 error (27 file) |
+| `npm run build` | lolos, JS 275.68 kB (gzip 85.99 kB), CSS 26.30 kB (gzip 5.73 kB) |
+| Ketik "gta" (fill) | `#/games?q=gta`, 1 game (GTA San Andreas), fokus tetap di input, `history.length` tidak bertambah |
+| Kombinasi filter | `#/games?q=gta&genre=Open+World`, 1 game |
+| Hapus query via keyboard | `#/games?genre=Open+World`, 2 game |
+| Query tanpa hasil | "0 game" + pesan `Tidak ada game dengan judul yang cocok dengan "zzzz".` |
+| Deep link `#/games?q=gta` | input terisi "gta", 1 game |
+| Dari `?page=2` ketik "a" | `page` hilang → `#/games?q=a`, fokus tetap di `#game-search` |
+| Ketik per karakter "fifa" | input "fifa", 2 game (FIFA 17, FIFA Street 2) |
+
+Catatan lingkungan: `npm test` gagal dengan error environment (`Cannot read properties of undefined (reading 'config')`) bila dijalankan lewat `cmd.exe`; lewat PowerShell lolos. Pakai PowerShell untuk menjalankan Vitest di mesin ini.
+
+---
+
 ## 2026-12-09 — Ringkasan sesi
 
 Semua pekerjaan hari ini sudah di-commit, di-merge ke `main`, dan live. `main` = `development` = `42f3246`.

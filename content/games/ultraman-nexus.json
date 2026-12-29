@@ -1,0 +1,23 @@
+{
+  "title": "Ultraman Nexus",
+  "description": "Ultraman Nexus (ウルトラマンネクサス, Urutoraman Nekusasu) is an action game based on the TV series of the same name. It was published by Bandai on May 26, 2005. The game also includes characters from the film ULTRAMAN.",
+  "genre": "Action",
+  "platforms": [
+    "PlayStation"
+  ],
+  "releaseYear": 2005,
+  "postedAt": "2026-12-29",
+  "developer": "Bitstep",
+  "downloads": [
+    {
+      "label": "APK",
+      "url": "https://github.com/PotatoRecomp/UltramanNexus-PS2Recomp/releases/"
+    },
+    {
+      "label": "DATA",
+      "url": "https://romsfun.com/roms/playstation-2/ultraman-nexus.html?fbclid=IwY2xjawWfP75leHRuA2FlbQIxMQBwZG9mBHNydGMGYXBwX2lkDzQwOTk2MjYyMzA4NTYwOQABH8CjH0SONlo3MK2Q7hoQ3cgN0vdpdXXHkq7w0gLwxrxKzZeriDccZYQnK0CI_aem_IT5HDe6Uoxg7VvTMY1DSTg"
+    }
+  ],
+  "featured": false,
+  "longDescription": "Tutorial\n- Comot semua bahan-bahan\n- Ekstrak file DATA\n- Buat folder di emulated/0 dengan nama UltramanNexus\n- Copy paste semua isi file DATA ke dalam folder UltramanNexus\n- Install dan buka APK lalu tap IZINKAN\nSelesai"
+}
